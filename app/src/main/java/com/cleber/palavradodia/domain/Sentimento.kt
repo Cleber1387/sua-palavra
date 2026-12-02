@@ -1,7 +1,7 @@
 package com.cleber.palavradodia.domain
 
 /**
- * Os 11 sentimentos disponiveis na tela inicial, com flexao de genero.
+ * Os 12 sentimentos disponiveis na tela inicial, com flexao de genero.
  */
 enum class Sentimento(
     val id: String,
@@ -25,6 +25,12 @@ enum class Sentimento(
         id = "chateado",
         rotuloMasculino = "Chateado",
         rotuloFeminino = "Chateada",
+        ehPositivo = false
+    ),
+    MAGOADO(
+        id = "magoado",
+        rotuloMasculino = "Magoado",
+        rotuloFeminino = "Magoada",
         ehPositivo = false
     ),
     COM_RAIVA(id = "com_raiva", rotuloMasculino = "Com raiva", ehPositivo = false),

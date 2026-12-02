@@ -96,7 +96,7 @@ object MensagemPersonalizadaEngine {
             positivos == 0 ->
                 "Hoje {o_a} {nome} está se sentindo {sentimentos}. Mesmo quando o dia pesa sobre {ele_ela}, Deus conhece cada detalhe do que se passa no coração {dele_dela}."
             else ->
-                "Hoje {o_a} {nome} carrega ao mesmo tempo sentimentos como {sentimentos}. Deus acolhe por inteiro tudo o que {ele_ela} vive neste momento."
+                "Hoje {o_a} {nome} está {sentimentos}, tudo ao mesmo tempo. Deus acolhe por inteiro tudo o que {ele_ela} vive neste momento."
         }
         return aplicarMarcadores(template, contexto)
     }

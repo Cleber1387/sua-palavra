@@ -66,7 +66,7 @@ import java.time.LocalTime
 
 /**
  * Tela Inicial do aplicativo.
- * Exibe saudacao por horario, alternador de tema, as 11 opcoes de sentimentos
+ * Exibe saudacao por horario, alternador de tema, as 12 opcoes de sentimentos
  * (exigindo exatamente 3 selecionados) e o botao para receber a palavra.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)

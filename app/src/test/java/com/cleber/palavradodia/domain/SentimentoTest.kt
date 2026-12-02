@@ -7,8 +7,9 @@ import org.junit.Test
 class SentimentoTest {
 
     @Test
-    fun `existem exatamente 11 sentimentos incluindo doente e com saude`() {
-        assertEquals(11, Sentimento.entries.size)
+    fun `existem exatamente 12 sentimentos incluindo doente, com saude e magoado`() {
+        assertEquals(12, Sentimento.entries.size)
+        assertEquals(Sentimento.MAGOADO, Sentimento.porId("magoado"))
         assertEquals(Sentimento.DOENTE, Sentimento.porId("doente"))
         assertEquals(Sentimento.COM_SAUDE, Sentimento.porId("com_saude"))
         assertNull(Sentimento.porId("inexistente"))
@@ -49,5 +50,8 @@ class SentimentoTest {
         assertEquals("Ansiosa", Sentimento.ANSIOSO.rotulo(Genero.FEMININO))
         assertEquals("chateada", Sentimento.CHATEADO.emFrase(Genero.FEMININO))
         assertEquals("com medo", Sentimento.MEDO.emFrase(Genero.MASCULINO))
+        assertEquals("Magoado", Sentimento.MAGOADO.rotulo(Genero.MASCULINO))
+        assertEquals("Magoada", Sentimento.MAGOADO.rotulo(Genero.FEMININO))
+        assertEquals("magoada", Sentimento.MAGOADO.emFrase(Genero.FEMININO))
     }
 }
