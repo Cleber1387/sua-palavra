@@ -1,0 +1,13 @@
+Bíblia Livre Para Todos (BLPT)
+A Bíblia Sagrada em português do Brasil, atualizada a partir da tradução de 1819 de João Ferreira de Almeida, edição Textus Receptus.
+
+Copyright © 2018 Diego Santos, Mario Sérgio e Marco Teles
+Licença: Creative Commons Atribuição 3.0 Brasil (http://creativecommons.org/licenses/by/3.0/br/)
+Reprodução permitida desde que devidamente mencionados a fonte e os autores.
+
+Fonte do arquivo: https://ebible.org/details.php?id=porbr2018 (baixado em 01/12/2026)
+Texto acima conforme o arquivo copr.htm que acompanha o download.
+
+Uso neste projeto: o texto foi convertido de USFM para JSON (biblia_blpt.json), com remoção de notas de rodapé
+e marcações. Alterações feitas (02/12/2026): correção de 130 erros de digitação, palavras repetidas e sobras de
+marcação, além de espaços depois da pontuação e hífens soltos. A lista completa está em ferramentas\correcoes_biblia.py. O app e o repositório devem citar os autores e a fonte.

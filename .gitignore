@@ -29,3 +29,9 @@ keystore.properties
 # Narracao: biblioteca e voz baixadas por scripts/preparar-narracao.ps1 (grandes demais para o Git)
 /app/libs/*.aar
 /app/src/main/assets/voz/
+
+# Conteudo: relatorios gerados pelos scripts (aprovados.txt e excluir.txt sao fonte e vao para o Git)
+__pycache__/
+/conteudo/revisao/*
+!/conteudo/revisao/aprovados.txt
+!/conteudo/revisao/excluir.txt

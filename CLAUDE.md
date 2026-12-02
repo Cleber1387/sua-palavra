@@ -6,7 +6,8 @@ da Bíblia (BLPT, CC BY 3.0 BR) com uma mensagem personalizada e narração (TTS
 
 ## Onde fica cada coisa
 - **Código do app:** `C:\dev\palavra-do-dia` (fora do OneDrive de propósito — o Gradle gera milhares de arquivos).
-- **Plano, progresso e conteúdo:** `C:\Users\clebe\OneDrive\Desktop\palavra do dia\`
+- **Conteúdo (fonte, desde 02/12/2026):** pasta `conteudo\` deste repositório (Bíblia, ferramentas Python, `saida\`, `revisao\aprovados.txt`). A cópia antiga no OneDrive não é mais atualizada.
+- **Plano e progresso:** `C:\Users\clebe\OneDrive\Desktop\palavra do dia\`
   - `PLANO.md` (decisões e arquitetura) e `PROGRESSO.md` (checklist + diário) — **ler os dois antes de começar** e atualizar o `PROGRESSO.md` ao final de cada etapa.
   - `conteudo\biblia\biblia_blpt.json` — Bíblia inteira (66 livros, 31.100 versículos). Formato: `livros[].{id, nome, capitulos[][]}` (índices base 0; versículo ausente = `""`).
   - `conteudo\ferramentas\lista_ouro.py` — 290 trechos curados: `(livro, cap, v_ini, v_fim, {sentimento: 1..3}, tema, explicacao)` + `RECORTES`.
@@ -15,7 +16,7 @@ da Bíblia (BLPT, CC BY 3.0 BR) com uma mensagem personalizada e narração (TTS
   - `conteudo\ferramentas\validar_conteudo.py` — confere os dois JSON de `saida\` e gera `revisao\amostras_mensagens.txt`.
   - `conteudo\saida\` — `versiculos_pontuados.json` (583 trechos; campos `l c i f n t x o r`, ver `legenda`) e `mensagens.json` (449 textos: aberturas/leitura/fechamentos por perfil positivo|pesado|misto; por sentimento `acolhida_sentimento`, `conselho_sentimento`, `bencao_sentimento`; explicações por tema; CVV). Novos textos por sentimento ficam em `ferramentas\mensagens_sentimentos.py` e entram com `ampliar_mensagens.py`.. Vão para `app\src\main\assets` na Fase 6.
 
-Fluxo de conteúdo (rodar com `python -X utf8`): `normalizar_biblia.py` → `gerar_pontuacao.py` → `validar_conteudo.py` → `exportar_para_app.py` (grava `app\src\main\assets\conteudo\trechos.json` e `mensagens.json`; o teste `ConteudoAssetsTest` confere esses arquivos).
+Fluxo de conteúdo (rodar em `conteudo\ferramentas` com `python -X utf8`; ver `conteudo\README.md`): `normalizar_biblia.py` → `gerar_pontuacao.py` → `validar_conteudo.py` → `exportar_para_app.py` (grava `app\src\main\assets\conteudo\trechos.json` e `mensagens.json`; o teste `ConteudoAssetsTest` confere esses arquivos).
 
 ## Narração (voz)
 Depois de clonar, rode `powershell -ExecutionPolicy Bypass -File scripts\preparar-narracao.ps1 [-Voz faber-medium]`: baixa o AAR do sherpa-onnx 1.13.8 para `app\libs` e a voz para `app\src\main\assets\voz` (os dois ficam fora do Git). Não atualize para o sherpa-onnx 2.x: a 2.0 removeu o espeak-ng que as vozes Piper usam. Código em `narracao/` (`ControleNarracao`, `NarradorNeural`, `NarradorAndroid`) e `domain/RoteiroNarracao`.

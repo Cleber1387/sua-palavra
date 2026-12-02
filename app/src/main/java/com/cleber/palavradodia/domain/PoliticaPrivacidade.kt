@@ -9,10 +9,10 @@ object PoliticaPrivacidade {
     const val ATUALIZADA_EM = "2 de dezembro de 2026"
 
     /**
-     * E-mail de contato do desenvolvedor para privacidade. A DEFINIR pelo Cleber antes de publicar.
-     * Enquanto vazio, o texto remete ao e-mail de contato da pagina do app na Google Play (obrigatorio la).
+     * E-mail de contato do desenvolvedor para privacidade (informado pelo Cleber em 02/12/2026).
+     * Se ficar vazio, o texto remete ao e-mail de contato da pagina do app na Google Play.
      */
-    const val CONTATO = ""
+    const val CONTATO = "cleber1387@gmail.com"
 
     private val formaDeContato: String
         get() = if (CONTATO.isBlank()) "pelo e-mail de contato informado na página do app na Google Play" else "pelo e-mail $CONTATO"
