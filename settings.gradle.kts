@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Palavra do Dia"
+rootProject.name = "Sua Palavra"
 include(":app")

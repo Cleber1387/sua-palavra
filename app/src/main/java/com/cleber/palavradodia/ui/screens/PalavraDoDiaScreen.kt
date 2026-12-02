@@ -100,7 +100,7 @@ fun PalavraDoDiaScreen(
         modifier = modifier.fillMaxSize(),
         containerColor = Color.Transparent,
         topBar = {
-            BarraSuperior(titulo = "Sua palavra", onVoltar = onVoltarParaSentimentos) {
+            BarraSuperior(titulo = "Palavra de hoje", onVoltar = onVoltarParaSentimentos) {
                 IconeAnimado(
                     estado = Unit,
                     descricao = "Sobre o aplicativo",

@@ -9,10 +9,10 @@
         </intent>
     </queries>
 
+    <!-- Sem permissao de internet: nada sai do aparelho. allowBackup=false: os dados (nome, genero,
+         historico) nao vao para o backup em nuvem do Android, como diz a politica de privacidade. -->
     <application
-        android:allowBackup="true"
-        android:dataExtractionRules="@xml/data_extraction_rules"
-        android:fullBackupContent="@xml/backup_rules"
+        android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"

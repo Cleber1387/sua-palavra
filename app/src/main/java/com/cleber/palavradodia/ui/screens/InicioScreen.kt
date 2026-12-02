@@ -93,7 +93,7 @@ fun InicioScreen(
         modifier = modifier.fillMaxSize(),
         containerColor = Color.Transparent,
         topBar = {
-            BarraSuperior(titulo = "Palavra do Dia") {
+            BarraSuperior(titulo = "Sua Palavra") {
                 IconeAnimado(
                     estado = isDarkTheme,
                     descricao = if (isDarkTheme) "Mudar para tema claro" else "Mudar para tema escuro",

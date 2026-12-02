@@ -21,6 +21,7 @@ import com.cleber.palavradodia.ui.components.BarraSuperior
 import com.cleber.palavradodia.ui.components.CartaoVidro
 import com.cleber.palavradodia.ui.components.FundoCeu
 import com.cleber.palavradodia.ui.components.GoldenOrnamentDivider
+import com.cleber.palavradodia.ui.components.LinkDourado
 import com.cleber.palavradodia.ui.components.TextoDourado
 import com.cleber.palavradodia.ui.components.entrada
 import com.cleber.palavradodia.ui.theme.PalavraDoDiaTheme
@@ -31,6 +32,7 @@ import com.cleber.palavradodia.ui.theme.PalavraDoDiaTheme
 @Composable
 fun SobreScreen(
     onVoltar: () -> Unit,
+    onAbrirPrivacidade: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -47,7 +49,7 @@ fun SobreScreen(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             Column(modifier = Modifier.entrada(0)) {
-                TextoDourado("Palavra do Dia", MaterialTheme.typography.headlineMedium)
+                TextoDourado("Sua Palavra", MaterialTheme.typography.headlineMedium)
                 Text(
                     text = "Versão 1.0 • Funciona 100% offline no seu aparelho.",
                     style = MaterialTheme.typography.bodyMedium,
@@ -91,6 +93,16 @@ fun SobreScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+
+            CartaoVidro(modifier = Modifier.entrada(5)) {
+                TextoDourado("Privacidade", MaterialTheme.typography.titleLarge)
+                Text(
+                    text = "O app funciona sem internet e não coleta nenhum dado. Seu nome e suas escolhas ficam só neste aparelho.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                LinkDourado("Ler a política de privacidade", onClick = onAbrirPrivacidade)
             }
         }
     }

@@ -51,6 +51,7 @@ import com.cleber.palavradodia.ui.components.BotaoDourado
 import com.cleber.palavradodia.ui.components.EstrelaBrilho
 import com.cleber.palavradodia.ui.components.FundoCeu
 import com.cleber.palavradodia.ui.components.GoldenOrnamentDivider
+import com.cleber.palavradodia.ui.components.LinkDourado
 import com.cleber.palavradodia.ui.components.OpcaoBrilhante
 import com.cleber.palavradodia.ui.components.TextoDourado
 import com.cleber.palavradodia.ui.components.entrada
@@ -69,6 +70,7 @@ fun BoasVindasScreen(
     isEditing: Boolean,
     onSalvarPerfil: (String, Genero) -> Unit,
     onVoltar: (() -> Unit)? = null,
+    onAbrirPrivacidade: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var nome by rememberSaveable(initialName) { mutableStateOf(initialName.orEmpty()) }
@@ -116,7 +118,7 @@ fun BoasVindasScreen(
             )
             Spacer(modifier = Modifier.height(18.dp))
             TextoDourado(
-                texto = if (isEditing) "Seu perfil" else "Boas-vindas ao\nPalavra do Dia",
+                texto = if (isEditing) "Seu perfil" else "Boas-vindas ao app\nSua Palavra",
                 estilo = MaterialTheme.typography.displaySmall,
                 alinhamento = TextAlign.Center,
                 modifier = Modifier.entrada(1)
@@ -204,6 +206,20 @@ fun BoasVindasScreen(
                 enabled = cadastroValido,
                 icone = painterResource(R.drawable.ic_seguir),
                 modifier = Modifier.fillMaxWidth().entrada(6)
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = "Seus dados ficam só neste aparelho.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.entrada(7)
+            )
+            LinkDourado(
+                texto = "Política de privacidade",
+                onClick = onAbrirPrivacidade,
+                modifier = Modifier.entrada(7)
             )
         }
     }

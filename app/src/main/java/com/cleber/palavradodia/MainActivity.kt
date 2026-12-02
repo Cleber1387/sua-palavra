@@ -34,6 +34,7 @@ import com.cleber.palavradodia.ui.navigation.Routes
 import com.cleber.palavradodia.ui.screens.BoasVindasScreen
 import com.cleber.palavradodia.ui.screens.InicioScreen
 import com.cleber.palavradodia.ui.screens.PalavraDoDiaScreen
+import com.cleber.palavradodia.ui.screens.PrivacidadeScreen
 import com.cleber.palavradodia.ui.screens.SobreScreen
 import com.cleber.palavradodia.ui.theme.PalavraDoDiaTheme
 
@@ -122,6 +123,9 @@ private fun Navegacao(
                         { navController.popBackStack() }
                     } else {
                         null
+                    },
+                    onAbrirPrivacidade = {
+                        navController.navigate(Routes.PRIVACIDADE) { launchSingleTop = true }
                     }
                 )
             }
@@ -176,8 +180,14 @@ private fun Navegacao(
             }
             composable(Routes.SOBRE) {
                 SobreScreen(
-                    onVoltar = { navController.popBackStack() }
+                    onVoltar = { navController.popBackStack() },
+                    onAbrirPrivacidade = {
+                        navController.navigate(Routes.PRIVACIDADE) { launchSingleTop = true }
+                    }
                 )
+            }
+            composable(Routes.PRIVACIDADE) {
+                PrivacidadeScreen(onVoltar = { navController.popBackStack() })
             }
         }
 }

@@ -117,7 +117,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 /**
- * Tema Material 3 do app Palavra do Dia: ceu estrelado no modo escuro, amanhecer no claro,
+ * Tema Material 3 do app Sua Palavra: ceu estrelado no modo escuro, amanhecer no claro,
  * detalhes dourados e icones das barras do sistema ajustados ao fundo.
  */
 @Composable

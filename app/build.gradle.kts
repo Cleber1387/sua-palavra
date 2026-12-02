@@ -10,7 +10,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.cleber.palavradodia"
+        applicationId = "com.cleber.suapalavra" // identificador na Play Store (nao pode mudar depois de publicado)
         minSdk = 26
         targetSdk = 37
         versionCode = 1

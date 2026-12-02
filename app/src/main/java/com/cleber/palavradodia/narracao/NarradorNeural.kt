@@ -69,7 +69,11 @@ class NarradorNeural(private val context: Context) : Narrador {
                     segmentos.forEachIndexed { i, s ->
                         ensureActive()
                         // o motor nao aceita duas geracoes ao mesmo tempo (ex.: tocar de novo logo apos parar)
+                        val inicio = android.os.SystemClock.elapsedRealtime()
                         val audio = synchronized(motor) { motor.generate(text = s.texto, sid = 0, speed = 1.0f) }
+                        val gastoMs = android.os.SystemClock.elapsedRealtime() - inicio
+                        val duracaoMs = audio.samples.size * 1000L / taxa
+                        android.util.Log.d("Narracao", "frase $i: gerada em $gastoMs ms para $duracaoMs ms de fala")
                         prontos.send(i to (audio.samples + FloatArray(taxa * s.pausaDepoisMs / 1000)))
                     }
                     prontos.close()
