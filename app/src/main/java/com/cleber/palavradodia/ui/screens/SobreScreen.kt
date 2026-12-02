@@ -1,5 +1,12 @@
 package com.cleber.palavradodia.ui.screens
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.os.Build
+import android.widget.Toast
+import com.cleber.palavradodia.ui.components.BotaoContorno
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -28,9 +35,24 @@ import com.cleber.palavradodia.ui.theme.PalavraDoDiaTheme
 
 /**
  * Endereco publico do codigo-fonte (a GPL-3.0 pede que quem recebe o app saiba onde obte-lo).
- * A DEFINIR quando o repositorio for publicado no GitHub.
  */
 const val URL_CODIGO_FONTE = "https://github.com/Cleber1387/sua-palavra"
+
+/**
+ * Doacao por Pix (pedido do Cleber em 02/12/2026), so nas versoes distribuidas fora da Play Store:
+ * la, gorjeta ao desenvolvedor precisa passar pelo faturamento da Google. Na versao da loja, use false.
+ */
+const val MOSTRAR_DOACAO = true
+const val CHAVE_PIX = "cleber1387@gmail.com"
+
+private fun copiarChavePix(contexto: Context) {
+    val area = contexto.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    area.setPrimaryClip(ClipData.newPlainText("Chave Pix", CHAVE_PIX))
+    // A partir do Android 13 o proprio sistema mostra a confirmacao da copia
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+        Toast.makeText(contexto, "Chave Pix copiada. Obrigado!", Toast.LENGTH_SHORT).show()
+    }
+}
 
 /**
  * Tela Sobre com informacoes do aplicativo, creditos da Biblia e aviso de cuidado.
@@ -121,6 +143,24 @@ fun SobreScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 LinkDourado("Ler a política de privacidade", onClick = onAbrirPrivacidade)
+            }
+
+            if (MOSTRAR_DOACAO) {
+                CartaoVidro(modifier = Modifier.entrada(6)) {
+                    TextoDourado("Apoie o Sua Palavra", MaterialTheme.typography.titleLarge)
+                    Text(
+                        text = "Gostou do app? Se ele fez bem a você, considere fazer uma doação para ajudar a mantê-lo.\n" +
+                            "Chave Pix (e-mail): $CHAVE_PIX",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    val contexto = LocalContext.current
+                    BotaoContorno(
+                        texto = "Copiar chave Pix",
+                        onClick = { copiarChavePix(contexto) },
+                        modifier = Modifier.padding(top = 10.dp)
+                    )
+                }
             }
         }
     }
