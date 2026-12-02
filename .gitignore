@@ -35,3 +35,6 @@ __pycache__/
 /conteudo/revisao/*
 !/conteudo/revisao/aprovados.txt
 !/conteudo/revisao/excluir.txt
+
+# APKs para enviar a testadores
+distribuicao/

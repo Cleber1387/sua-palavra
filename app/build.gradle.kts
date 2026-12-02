@@ -22,7 +22,9 @@ android {
 
         // Narracao neural (sherpa-onnx): so celulares ARM e o emulador x86_64
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            // -Pabis=arm64-v8a gera um APK menor so para celulares atuais (para mandar a testadores)
+            val abis = (project.findProperty("abis") as String?)?.split(",")?.map { it.trim() }
+            abiFilters += abis ?: listOf("arm64-v8a", "armeabi-v7a", "x86_64")
         }
     }
 
