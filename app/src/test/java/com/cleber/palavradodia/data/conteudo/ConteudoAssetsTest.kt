@@ -41,6 +41,19 @@ class ConteudoAssetsTest {
     }
 
     @Test
+    fun `explicacao nao comeca com verbo sem sujeito`() {
+        // "Convida a Maria a..." soava como instrucao; o certo e "Este versiculo convida a Maria a..."
+        val verbos = setOf(
+            "Aconselha", "Alerta", "Apresenta", "Assegura", "Celebra", "Chama", "Coloca", "Compara", "Convida",
+            "Deseja", "Direciona", "Dá", "Ensina", "Fala", "Incentiva", "Lembra", "Mostra", "Promete",
+            "Reconhece", "Reúne", "Une"
+        )
+        val soltas = conteudo.trechos.mapNotNull { it.explicacao }
+            .filter { it.substringBefore(' ') in verbos }
+        assertTrue("explicacoes sem sujeito: $soltas", soltas.isEmpty())
+    }
+
+    @Test
     fun `toda combinacao de 3 sentimentos tem pelo menos 40 trechos`() {
         val n = conteudo.sentimentos.size
         for (a in 0 until n) for (b in a + 1 until n) for (c in b + 1 until n) {

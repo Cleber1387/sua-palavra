@@ -67,11 +67,11 @@
       "Sentir-se {sentimentos} é um presente. Vale a pena reconhecer de onde vem tanta coisa boa.",
       "Hoje você está {sentimentos}. Que bom! Momentos assim lembram o quanto Deus é bom.",
       "Estar {sent1} é um presente; e ainda {sent2} e {sent3}, então, é motivo de festa.",
-      "Hoje o seu coração está {sentimentos}. Que essa leveza acompanhe você por muito tempo.",
-      "Com o coração {sentimentos}, fica mais fácil enxergar as bênçãos do dia.",
       "Você está {sentimentos}. Aproveite para agradecer e para espalhar esse bem por aí.",
       "Que dia bonito para estar {sentimentos}! Deus se alegra com você.",
-      "Estar {sentimentos} é sinal de que há coisas boas florescendo na sua vida."
+      "Estar {sentimentos} é sinal de que há coisas boas florescendo na sua vida.",
+      "Hoje você está {sentimentos}. Que essa leveza acompanhe o seu coração por muito tempo.",
+      "Quando a gente está {sentimentos}, fica mais fácil enxergar as bênçãos do dia."
     ],
     "pesado": [
       "Hoje você está se sentindo {sentimentos}. Mesmo quando o dia pesa, Deus conhece o que se passa no seu coração.",
@@ -94,9 +94,9 @@
       "Você está {sentimentos}. Uma parte do coração está leve, outra pede cuidado, e as duas importam.",
       "Hoje você está {sent1}, mas também {sent2} e {sent3}. Deus entende essa mistura.",
       "Estar {sentimentos} ao mesmo tempo é mais comum do que parece. Você não está {sozinho|sozinha} nisso.",
-      "Com o coração {sentimentos}, vale a pena agradecer pelo que está bom e entregar o que pesa.",
       "Você está {sentimentos}. Deixe que o que é bom sustente você nas partes difíceis.",
-      "Sentir-se {sentimentos} mostra que a vida é feita de várias cores, e Deus cuida de todas."
+      "Sentir-se {sentimentos} mostra que a vida é feita de várias cores, e Deus cuida de todas.",
+      "Estando {sentimentos}, vale a pena agradecer pelo que está bom e entregar o que pesa."
     ]
   },
   "explicacoes_tema": {

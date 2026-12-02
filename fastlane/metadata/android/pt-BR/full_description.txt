@@ -1,0 +1,24 @@
+Sua Palavra é um momento de pausa para ouvir a Palavra de Deus e receber uma mensagem de paz feita para o seu dia.
+
+Como funciona
+• Escolha 3 sentimentos que descrevem como você está agora: alegre, feliz, animado, com saúde, triste, chateado, magoado, com raiva, ansioso, com medo, preocupado ou doente.
+• Receba um trecho da Bíblia escolhido para esses sentimentos, entre mais de 580 trechos selecionados à mão.
+• Leia uma mensagem personalizada com o seu nome, que acolhe o que você sente, explica o versículo e traz um cuidado para hoje.
+• Toque em "Ouvir" e escute tudo em voz natural, gerada no próprio celular.
+• Quer outra palavra? Toque em "Outro versículo". O app evita repetir o que você já viu.
+
+Feito com cuidado
+• Funciona sem internet: o app nem tem permissão de acesso à rede.
+• Não coleta nenhum dado, não tem anúncios e não pede cadastro em servidor. Seu nome e suas escolhas ficam só no seu aparelho.
+• Visual de céu estrelado, com modo claro e escuro.
+• Tamanho do texto ajustável, para ler com conforto.
+• Mensagens que concordam com o seu gênero (ele/ela).
+
+Texto bíblico
+Bíblia Livre Para Todos (BLPT), licença Creative Commons Atribuição 3.0 Brasil, com correções de digitação.
+
+Importante
+O Sua Palavra oferece conforto espiritual e reflexão. Ele não faz diagnósticos e não substitui acompanhamento médico ou psicológico. Quando os sentimentos escolhidos são mais pesados, o app lembra do CVV (188), que atende de graça, 24 horas.
+
+Código aberto
+O Sua Palavra é software livre (GPL-3.0). Código-fonte: https://github.com/Cleber1387/sua-palavra
