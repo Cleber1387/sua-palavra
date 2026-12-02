@@ -34,7 +34,7 @@ class NarradorNeural(private val context: Context) : Narrador {
         if (tts != null) return@withContext true
         try {
             val assets = context.assets
-            nomeVoz = assets.open("voz/nome.txt").bufferedReader().use { it.readText().trim() }
+            nomeVoz = InfoVoz.ler(context)?.id ?: error("voz/nome.txt ausente")
             val pastaEspeak = copiarEspeak()
             val config = OfflineTtsConfig(
                 model = OfflineTtsModelConfig(

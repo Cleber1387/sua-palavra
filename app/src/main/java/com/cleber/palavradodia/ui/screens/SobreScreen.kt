@@ -10,7 +10,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import com.cleber.palavradodia.narracao.InfoVoz
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -69,9 +72,11 @@ fun SobreScreen(
 
             CartaoVidro(modifier = Modifier.entrada(3)) {
                 TextoDourado("Narração", MaterialTheme.typography.titleLarge)
+                val contexto = LocalContext.current
+                val voz = remember { InfoVoz.ler(contexto) }
+                val descricaoVoz = voz?.let { "Voz neural offline \"${it.nome}\" (Piper, ${it.licenca})" } ?: "Voz neural offline (Piper)"
                 Text(
-                    text = "Voz neural offline \"Faber\" (Piper, domínio público CC0), " +
-                        "executada com sherpa-onnx (Apache 2.0) e eSpeak NG (GPL-3.0) para a pronúncia.\n" +
+                    text = "$descricaoVoz, executada com sherpa-onnx (Apache 2.0) e eSpeak NG (GPL-3.0) para a pronúncia.\n" +
                         "Se a voz neural não puder ser usada no aparelho, o app usa o leitor de voz do Android.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
