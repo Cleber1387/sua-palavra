@@ -55,7 +55,12 @@ fun EstrelaBrilho(
             quadraticTo(c.x - i, c.y - i, c.x, c.y - r)
             close()
         }
-        drawCircle(cor.copy(alpha = 0.18f), radius = r * 0.9f, center = c)
+        // halo luminoso que se dissolve (nao um disco chapado)
+        drawCircle(
+            brush = Brush.radialGradient(listOf(cor.copy(alpha = 0.35f), Color.Transparent), center = c, radius = r),
+            radius = r,
+            center = c
+        )
         drawPath(estrela, cor)
     }
 }

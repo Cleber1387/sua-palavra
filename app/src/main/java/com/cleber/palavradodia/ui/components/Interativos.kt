@@ -106,7 +106,7 @@ fun TextoDourado(
 ) {
     Text(
         text = texto,
-        style = estilo.copy(brush = LocalGoldColors.current.brush),
+        style = estilo.copy(brush = LocalGoldColors.current.brushTexto),
         textAlign = alinhamento,
         modifier = modifier
     )

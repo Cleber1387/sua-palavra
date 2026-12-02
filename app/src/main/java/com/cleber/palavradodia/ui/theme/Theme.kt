@@ -32,9 +32,12 @@ data class GoldColors(
     /** Fundo translucido dos cartoes ("vidro" sobre o ceu). */
     val vidro: Color,
     /** Borda fina dos cartoes. */
-    val bordaVidro: Color
+    val bordaVidro: Color,
+    /** Gradiente para TEXTO dourado (no claro e mais escuro, para ter contraste com o fundo creme). */
+    val gradienteTexto: List<Color> = gradiente
 ) {
     val brush: Brush get() = Brush.linearGradient(gradiente)
+    val brushTexto: Brush get() = Brush.linearGradient(gradienteTexto)
 }
 
 private val LightGoldColors = GoldColors(
@@ -45,7 +48,8 @@ private val LightGoldColors = GoldColors(
     gradiente = listOf(Color(0xFFF2D27A), Color(0xFFDDAE45), Color(0xFFB8862B)),
     onGradiente = Color(0xFF1B1405),
     vidro = Color(0xCCFFFFFF),
-    bordaVidro = Color(0x55B8862B)
+    bordaVidro = Color(0x55B8862B),
+    gradienteTexto = listOf(Color(0xFFB07D1E), Color(0xFF8A6412), Color(0xFF6B4A0B))
 )
 
 private val DarkGoldColors = GoldColors(
