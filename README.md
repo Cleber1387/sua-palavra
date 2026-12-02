@@ -28,7 +28,7 @@ O conteúdo (versículos pontuados e mensagens) já vem pronto em `app/src/main/
 ## Privacidade
 
 O app não pede permissão de internet e guarda nome, gênero e histórico só no aparelho.
-Política completa: [`docs/privacidade.html`](docs/privacidade.html).
+Política completa: [`docs/privacidade.html`](docs/privacidade.html), publicada em <https://cleber1387.github.io/sua-palavra/privacidade.html> (GitHub Pages, pasta `docs/` da branch `main`).
 
 ## Licença
 

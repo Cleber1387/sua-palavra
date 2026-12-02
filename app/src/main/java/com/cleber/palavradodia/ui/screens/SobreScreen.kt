@@ -30,7 +30,7 @@ import com.cleber.palavradodia.ui.theme.PalavraDoDiaTheme
  * Endereco publico do codigo-fonte (a GPL-3.0 pede que quem recebe o app saiba onde obte-lo).
  * A DEFINIR quando o repositorio for publicado no GitHub.
  */
-const val URL_CODIGO_FONTE = ""
+const val URL_CODIGO_FONTE = "https://github.com/Cleber1387/sua-palavra"
 
 /**
  * Tela Sobre com informacoes do aplicativo, creditos da Biblia e aviso de cuidado.
