@@ -27,6 +27,12 @@ import com.cleber.palavradodia.ui.components.entrada
 import com.cleber.palavradodia.ui.theme.PalavraDoDiaTheme
 
 /**
+ * Endereco publico do codigo-fonte (a GPL-3.0 pede que quem recebe o app saiba onde obte-lo).
+ * A DEFINIR quando o repositorio for publicado no GitHub.
+ */
+const val URL_CODIGO_FONTE = ""
+
+/**
  * Tela Sobre com informacoes do aplicativo, creditos da Biblia e aviso de cuidado.
  */
 @Composable
@@ -90,6 +96,18 @@ fun SobreScreen(
                 Text(
                     text = "Este aplicativo oferece mensagens de conforto espiritual e reflexão. " +
                         "Ele não substitui acompanhamento médico ou psicológico profissional.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            CartaoVidro(modifier = Modifier.entrada(5)) {
+                TextoDourado("Código aberto", MaterialTheme.typography.titleLarge)
+                Text(
+                    text = "Sua Palavra é software livre: você pode redistribuí-lo e modificá-lo sob os termos da " +
+                        "GNU General Public License, versão 3 (GPL-3.0). Ele é distribuído sem nenhuma garantia. " +
+                        "© 2026 Cleber Oliveira." +
+                        if (URL_CODIGO_FONTE.isNotBlank()) "\nCódigo-fonte: $URL_CODIGO_FONTE" else "",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
