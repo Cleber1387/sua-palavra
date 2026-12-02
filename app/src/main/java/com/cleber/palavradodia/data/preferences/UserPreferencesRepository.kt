@@ -7,7 +7,9 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.cleber.palavradodia.domain.Genero
+import com.cleber.palavradodia.domain.Historico
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "user_preferences")
@@ -39,6 +41,28 @@ class UserPreferencesRepository(private val context: Context) {
         val THEME_MODE = stringPreferencesKey("theme_mode")
         val USER_NAME = stringPreferencesKey("user_name")
         val USER_GENDER = stringPreferencesKey("user_gender")
+        val HISTORICO_TRECHOS = stringPreferencesKey("historico_trechos")
+        val HISTORICO_MENSAGENS = stringPreferencesKey("historico_mensagens")
+    }
+
+    /** Quando cada trecho foi mostrado pela ultima vez (id -> ms). */
+    suspend fun historicoTrechos(): Map<String, Long> =
+        Historico.lerTrechos(context.dataStore.data.first()[Keys.HISTORICO_TRECHOS])
+
+    suspend fun registrarTrecho(id: String, quando: Long = System.currentTimeMillis()) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.HISTORICO_TRECHOS] = Historico.registrarTrecho(prefs[Keys.HISTORICO_TRECHOS], id, quando)
+        }
+    }
+
+    /** Chaves das frases usadas recentemente (aberturas, fechamentos etc.), para variar. */
+    suspend fun mensagensRecentes(): List<String> =
+        Historico.lerMensagens(context.dataStore.data.first()[Keys.HISTORICO_MENSAGENS])
+
+    suspend fun registrarMensagens(chaves: List<String>) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.HISTORICO_MENSAGENS] = Historico.registrarMensagens(prefs[Keys.HISTORICO_MENSAGENS], chaves)
+        }
     }
 
     val preferences: Flow<UserPreferences> = context.dataStore.data.map { prefs ->

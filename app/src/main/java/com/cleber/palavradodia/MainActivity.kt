@@ -28,6 +28,7 @@ import com.cleber.palavradodia.data.preferences.ThemeMode
 import com.cleber.palavradodia.domain.Genero
 import com.cleber.palavradodia.domain.Sentimento
 import com.cleber.palavradodia.ui.MainViewModel
+import com.cleber.palavradodia.ui.PalavraViewModel
 import com.cleber.palavradodia.ui.components.FundoCeu
 import com.cleber.palavradodia.ui.navigation.Routes
 import com.cleber.palavradodia.ui.screens.BoasVindasScreen
@@ -154,13 +155,14 @@ private fun Navegacao(
                         type = NavType.StringType
                     }
                 )
-            ) { backStackEntry ->
-                val raw = backStackEntry.arguments?.getString(Routes.ARG_SENTIMENTOS)
-                val sentimentos = Sentimento.deserializar(raw)
+            ) {
+                val palavraViewModel: PalavraViewModel = viewModel()
+                val estado by palavraViewModel.estado.collectAsStateWithLifecycle()
                 PalavraDoDiaScreen(
-                    userName = uiState.userName,
+                    estado = estado,
                     userGender = uiState.userGender ?: Genero.MASCULINO,
-                    sentimentos = sentimentos,
+                    sentimentos = palavraViewModel.sentimentos,
+                    onOutroVersiculo = palavraViewModel::outroVersiculo,
                     onVoltarParaSentimentos = { navController.popBackStack() },
                     onAbrirSobre = {
                         navController.navigate(Routes.SOBRE) {

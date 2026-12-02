@@ -55,6 +55,7 @@ class MensagemPersonalizadaEngineTest {
         val montada = MensagemPersonalizadaEngine.montarMensagem(
             contexto = contexto,
             aberturaTemplate = "Olá, {nome}.",
+            leituraTemplate = "Hoje {o_a} {nome} está {sentimentos}; Deus acolhe tudo o que {ele_ela} vive.",
             explicacaoVersiculoTemplate = "Esse versículo lembra que Deus fortalece {o_a} {nome} e renova o ânimo {dele_dela}.",
             fechamentoTemplate = "{Ele_Ela} pode descansar em paz."
         )
@@ -82,10 +83,38 @@ class MensagemPersonalizadaEngineTest {
     }
 
     @Test
-    fun `previa no feminino mantem concordancia de dia`() {
-        val contexto = MensagemContexto("Ana", Genero.FEMININO, listOf(Sentimento.TRISTE))
-        val previa = MensagemPersonalizadaEngine.montarPreviaFaseAtual(contexto)
-        assertTrue(previa.abertura.contains("o seu dia"))
-        assertTrue(!previa.textoCompleto.contains("{"))
+    fun `mensagem do dia usa perfil, evita frases recentes e mostra CVV so em dia pesado`() {
+        val conteudo = ConteudoMensagens(
+            aberturas = Perfil.entries.associateWith { p -> listOf("A0 ${p.chave} {nome}", "A1 ${p.chave} {nome}") },
+            leitura = Perfil.entries.associateWith { listOf("L {sentimentos}") },
+            porSentimento = mapOf("triste" to listOf("S triste")),
+            explicacoesTema = mapOf("paz_descanso" to listOf("E {o_a} {nome}")),
+            fechamentos = Perfil.entries.associateWith { listOf("F {nome}") },
+            cvv = "CVV 188"
+        )
+        val trecho = Trecho("PSA 4:8", "Salmos 4:8", "texto", List(12) { 1 }, "paz_descanso", null)
+        val pesado = MensagemContexto("Ana", Genero.FEMININO, listOf(Sentimento.TRISTE, Sentimento.MEDO, Sentimento.DOENTE))
+
+        val doDia = MensagemPersonalizadaEngine.montarDoDia(pesado, conteudo, trecho, recentes = listOf("abertura:pesado:0"))
+
+        assertEquals(Perfil.PESADO, doDia.perfil)
+        assertEquals("A1 pesado Ana", doDia.mensagem.abertura)
+        assertEquals("L triste, com medo e doente S triste", doDia.mensagem.leituraSentimentos)
+        assertEquals("E a Ana", doDia.mensagem.explicacaoVersiculo)
+        assertEquals("CVV 188", doDia.cvv)
+        assertTrue("abertura:pesado:1" in doDia.chavesUsadas)
+
+        val positivo = MensagemContexto("João", Genero.MASCULINO, listOf(Sentimento.ALEGRE, Sentimento.FELIZ, Sentimento.COM_SAUDE))
+        val trechoOuro = trecho.copy(explicacao = "Explicação própria {do_da} {nome}")
+        val doDiaPositivo = MensagemPersonalizadaEngine.montarDoDia(positivo, conteudo, trechoOuro)
+        assertEquals(Perfil.POSITIVO, doDiaPositivo.perfil)
+        assertEquals(null, doDiaPositivo.cvv)
+        assertEquals("Explicação própria do João", doDiaPositivo.mensagem.explicacaoVersiculo)
+
+        // todas as aberturas ja usadas: volta a mais antiga (a 1 foi usada antes da 0)
+        val todasUsadas = MensagemPersonalizadaEngine.montarDoDia(
+            pesado, conteudo, trecho, recentes = listOf("abertura:pesado:1", "abertura:pesado:0")
+        )
+        assertEquals("A1 pesado Ana", todasUsadas.mensagem.abertura)
     }
 }

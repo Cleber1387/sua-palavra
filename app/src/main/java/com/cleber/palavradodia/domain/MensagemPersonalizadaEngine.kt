@@ -1,5 +1,7 @@
 package com.cleber.palavradodia.domain
 
+import kotlin.random.Random
+
 /**
  * Dados do usuario e do momento usados para montar a mensagem personalizada.
  */
@@ -30,9 +32,17 @@ data class MensagemMontada(
         get() = paragrafos.joinToString(separator = "\n\n")
 }
 
+/** Resultado completo para a tela: mensagem, aviso do CVV e as chaves das frases usadas (historico). */
+data class MensagemDoDia(
+    val mensagem: MensagemMontada,
+    val perfil: Perfil,
+    val cvv: String?,
+    val chavesUsadas: List<String>
+)
+
 /**
  * Sistema de personalizacao de mensagens por nome, genero (ele/ela, dele/dela, seu/sua etc.)
- * e sentimentos escolhidos. Na Fase 6, recebera os bancos de `mensagens.json` e `versiculos_pontuados.json`.
+ * e sentimentos escolhidos, a partir dos textos de mensagens.json.
  */
 object MensagemPersonalizadaEngine {
 
@@ -71,9 +81,7 @@ object MensagemPersonalizadaEngine {
         }
 
         return PAR_GENERO_REGEX.replace(resultado) { match ->
-            val masculino = match.groupValues[1]
-            val feminino = match.groupValues[2]
-            g.flexionar(masculino, feminino)
+            g.flexionar(match.groupValues[1], match.groupValues[2])
         }
     }
 
@@ -87,43 +95,64 @@ object MensagemPersonalizadaEngine {
         }
     }
 
-    fun descreverPerfilSentimentos(contexto: MensagemContexto): String {
-        if (contexto.sentimentos.isEmpty()) return ""
-        val positivos = contexto.sentimentos.count { it.ehPositivo }
-        val template = when {
-            positivos == contexto.sentimentos.size ->
-                "Hoje {o_a} {nome} está se sentindo {sentimentos}. Que {ele_ela} possa celebrar essa graça com o coração grato."
-            positivos == 0 ->
-                "Hoje {o_a} {nome} está se sentindo {sentimentos}. Mesmo quando o dia pesa sobre {ele_ela}, Deus conhece cada detalhe do que se passa no coração {dele_dela}."
-            else ->
-                "Hoje {o_a} {nome} está {sentimentos}, tudo ao mesmo tempo. Deus acolhe por inteiro tudo o que {ele_ela} vive neste momento."
-        }
-        return aplicarMarcadores(template, contexto)
-    }
-
     fun montarMensagem(
         contexto: MensagemContexto,
         aberturaTemplate: String,
+        leituraTemplate: String,
         explicacaoVersiculoTemplate: String,
         fechamentoTemplate: String
-    ): MensagemMontada {
-        return MensagemMontada(
-            abertura = aplicarMarcadores(aberturaTemplate, contexto),
-            leituraSentimentos = descreverPerfilSentimentos(contexto),
-            explicacaoVersiculo = aplicarMarcadores(explicacaoVersiculoTemplate, contexto),
-            fechamento = aplicarMarcadores(fechamentoTemplate, contexto)
-        )
-    }
+    ): MensagemMontada = MensagemMontada(
+        abertura = aplicarMarcadores(aberturaTemplate, contexto),
+        leituraSentimentos = aplicarMarcadores(leituraTemplate, contexto),
+        explicacaoVersiculo = aplicarMarcadores(explicacaoVersiculoTemplate, contexto),
+        fechamento = aplicarMarcadores(fechamentoTemplate, contexto)
+    )
 
-    fun montarPreviaFaseAtual(contexto: MensagemContexto): MensagemMontada {
-        val abertura = "{nome}, esta palavra foi pensada especialmente para o seu dia, sabendo o quanto {ele_ela} é {amado|amada} e {cuidado|cuidada}."
-        val explicacao = "Na Fase 6, este espaço explicará a mensagem do versículo escolhido conectando o texto bíblico ao que {o_a} {nome} está vivendo agora, sem deixar {ele_ela} {sozinho|sozinha}."
-        val fechamento = "Que a paz acompanhe cada passo {dele_dela} hoje."
-        return montarMensagem(
+    /**
+     * Monta a mensagem do dia para um trecho, sorteando as frases e evitando as [recentes]
+     * (chaves como "abertura:pesado:2"). Trechos da lista ouro usam a propria explicacao.
+     */
+    fun montarDoDia(
+        contexto: MensagemContexto,
+        conteudo: ConteudoMensagens,
+        trecho: Trecho,
+        recentes: Collection<String> = emptyList(),
+        random: Random = Random.Default
+    ): MensagemDoDia {
+        val perfil = Perfil.de(contexto.sentimentos)
+        val usadas = mutableListOf<String>()
+
+        // recentes vem do mais antigo para o mais novo
+        val posicao = recentes.withIndex().associate { (i, chave) -> chave to i }
+
+        fun sortear(lista: List<String>?, prefixo: String): String {
+            if (lista.isNullOrEmpty()) return ""
+            val novos = lista.indices.filter { "$prefixo:$it" !in posicao }
+            // sem frase nova: usa a que foi usada ha mais tempo
+            val i = if (novos.isNotEmpty()) novos.random(random) else lista.indices.minBy { posicao.getValue("$prefixo:$it") }
+            usadas += "$prefixo:$i"
+            return lista[i]
+        }
+
+        val abertura = sortear(conteudo.aberturas[perfil], "abertura:${perfil.chave}")
+        val leitura = sortear(conteudo.leitura[perfil], "leitura:${perfil.chave}")
+        val primeiro = contexto.sentimentos.firstOrNull()?.id
+        val fraseSentimento = sortear(primeiro?.let { conteudo.porSentimento[it] }, "sentimento:$primeiro")
+        val explicacao = trecho.explicacao ?: sortear(conteudo.explicacoesTema[trecho.tema], "tema:${trecho.tema}")
+        val fechamento = sortear(conteudo.fechamentos[perfil], "fechamento:${perfil.chave}")
+
+        val mensagem = montarMensagem(
             contexto = contexto,
             aberturaTemplate = abertura,
+            leituraTemplate = listOf(leitura, fraseSentimento).filter { it.isNotBlank() }.joinToString(" "),
             explicacaoVersiculoTemplate = explicacao,
             fechamentoTemplate = fechamento
+        )
+        return MensagemDoDia(
+            mensagem = mensagem,
+            perfil = perfil,
+            cvv = if (perfil == Perfil.PESADO) conteudo.cvv else null,
+            chavesUsadas = usadas
         )
     }
 }

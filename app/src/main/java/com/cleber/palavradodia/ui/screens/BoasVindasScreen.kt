@@ -128,7 +128,7 @@ fun BoasVindasScreen(
                 text = if (isEditing) {
                     "Usamos seu nome e gênero para preparar saudações e reflexões personalizadas, tudo salvo só no aparelho."
                 } else {
-                    "Um espaço simples e offline para receber uma palavra bíblica e uma mensagem feita para o seu momento."
+                    "Um momento de pausa para ouvir a Palavra de Deus e receber uma mensagem de paz feita para o seu dia."
                 },
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

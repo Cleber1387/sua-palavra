@@ -15,7 +15,7 @@ da Bíblia (BLPT, CC BY 3.0 BR) com uma mensagem personalizada e narração (TTS
   - `conteudo\ferramentas\validar_conteudo.py` — confere os dois JSON de `saida\` e gera `revisao\amostras_mensagens.txt`.
   - `conteudo\saida\` — `versiculos_pontuados.json` (583 trechos; campos `l c i f n t x o r`, ver `legenda`) e `mensagens.json` (aberturas/leitura/fechamentos por perfil positivo|pesado|misto, frase por sentimento, explicações por tema, CVV). Vão para `app\src\main\assets` na Fase 6.
 
-Fluxo de conteúdo (rodar com `python -X utf8`): `normalizar_biblia.py` → `gerar_pontuacao.py` → `validar_conteudo.py`.
+Fluxo de conteúdo (rodar com `python -X utf8`): `normalizar_biblia.py` → `gerar_pontuacao.py` → `validar_conteudo.py` → `exportar_para_app.py` (grava `app\src\main\assets\conteudo\trechos.json` e `mensagens.json`; o teste `ConteudoAssetsTest` confere esses arquivos).
 
 ## Comandos (PowerShell)
 O Java do sistema é o 8; use o JDK do Android Studio:
@@ -28,8 +28,11 @@ Git não está no PATH: `$env:LOCALAPPDATA\GitHubDesktop\app-3.7.1\resources\app
 ## Código (pacote `com.cleber.palavradodia`)
 - `domain/` — `Sentimento` (12, com flexão de gênero e ordem de marcação), `Genero`, `SaudacaoHelper`,
   `MensagemPersonalizadaEngine` (marcadores abaixo).
-- `data/preferences/UserPreferencesRepository` — DataStore: tema, nome, gênero. (Histórico de versículos ainda não existe.)
-- `ui/` — `MainViewModel`, `navigation/Routes`, telas `BoasVindas`, `Inicio`, `PalavraDoDia` (ainda com textos de prévia), `Sobre`.
+- `data/preferences/UserPreferencesRepository` — DataStore: tema, nome, gênero e histórico (trechos e frases já usados).
+- `data/conteudo/` — `ConteudoParser` (org.json) e `ConteudoRepository` (lê os assets uma vez).
+- `domain/` também tem `MotorVersiculos`, `Historico`, `Conteudo` (Trecho, Perfil, ConteudoMensagens).
+- `ui/PalavraViewModel` — escolhe trecho + mensagem; "Outro versículo" não repete na mesma tela.
+- `ui/` — `MainViewModel`, `navigation/Routes`, telas `BoasVindas`, `Inicio`, `PalavraDoDia`, `Sobre`; `ui/components` tem a identidade visual (céu, botões, cartões).
 
 ## Marcadores de texto (mensagens e explicações)
 `{nome}`, `{ele_ela}`, `{Ele_Ela}`, `{dele_dela}`, `{nele_nela}`, `{o_a}`, `{O_A}` (início de frase), `{ao_a}`,
