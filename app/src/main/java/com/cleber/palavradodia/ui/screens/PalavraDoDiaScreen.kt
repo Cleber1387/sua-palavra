@@ -53,7 +53,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.cleber.palavradodia.R
 import com.cleber.palavradodia.domain.Genero
+import com.cleber.palavradodia.domain.ParteNarracao
 import com.cleber.palavradodia.domain.Sentimento
+import com.cleber.palavradodia.narracao.EstadoNarracao
 import com.cleber.palavradodia.ui.PalavraUiState
 import com.cleber.palavradodia.ui.components.BarraSuperior
 import com.cleber.palavradodia.ui.components.BotaoContorno
@@ -80,6 +82,8 @@ fun PalavraDoDiaScreen(
     estado: PalavraUiState,
     userGender: Genero,
     sentimentos: List<Sentimento>,
+    narracao: EstadoNarracao,
+    onOuvir: () -> Unit,
     onOutroVersiculo: () -> Unit,
     onVoltarParaSentimentos: () -> Unit,
     onAbrirSobre: () -> Unit,
@@ -147,7 +151,7 @@ fun PalavraDoDiaScreen(
                 modifier = Modifier.entrada(1)
             ) { atual ->
                 when {
-                    atual.trechoId != null -> ConteudoDaPalavra(atual)
+                    atual.trechoId != null -> ConteudoDaPalavra(atual, (narracao as? EstadoNarracao.Falando)?.parte)
                     atual.erro != null -> CartaoVidro {
                         Text(atual.erro, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
                     }
@@ -155,13 +159,28 @@ fun PalavraDoDiaScreen(
                 }
             }
 
+            val falando = narracao is EstadoNarracao.Falando
+            val preparando = narracao is EstadoNarracao.Preparando
             BotaoDourado(
-                texto = "Ouvir (em breve)",
-                onClick = {},
-                enabled = false,
-                icone = painterResource(R.drawable.ic_volume),
+                texto = when {
+                    falando -> "Parar"
+                    preparando -> "Preparando a voz…"
+                    else -> "Ouvir"
+                },
+                onClick = onOuvir,
+                enabled = estado.trechoId != null,
+                icone = painterResource(if (falando || preparando) R.drawable.ic_parar else R.drawable.ic_volume),
                 modifier = Modifier.fillMaxWidth().entrada(3)
             )
+            AnimatedVisibility(visible = narracao is EstadoNarracao.Erro) {
+                Text(
+                    text = (narracao as? EstadoNarracao.Erro)?.mensagem.orEmpty(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
             BotaoContorno(
                 texto = if (estado.erro != null) "Tentar de novo" else "Outro versículo",
                 onClick = onOutroVersiculo,
@@ -185,9 +204,30 @@ fun PalavraDoDiaScreen(
     }
 }
 
+/** Estrela que pulsa enquanto a voz le aquele cartao. */
 @Composable
-private fun ConteudoDaPalavra(estado: PalavraUiState) {
+private fun EstrelaLeitura(lendo: Boolean) {
+    val pulso = rememberInfiniteTransition(label = "lendo")
+    val escala by pulso.animateFloat(
+        initialValue = 0.85f,
+        targetValue = 1.45f,
+        animationSpec = infiniteRepeatable(tween(700, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "escalaLendo"
+    )
+    EstrelaBrilho(
+        tamanho = 16.dp,
+        modifier = Modifier.graphicsLayer {
+            val e = if (lendo) escala else 1f
+            scaleX = e
+            scaleY = e
+        }
+    )
+}
+
+@Composable
+private fun ConteudoDaPalavra(estado: PalavraUiState, lendo: ParteNarracao?) {
     val context = LocalContext.current
+    val lendoVersiculo = lendo == ParteNarracao.REFERENCIA || lendo == ParteNarracao.VERSICULO
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         CartaoVidro(
             destaque = true,
@@ -195,15 +235,18 @@ private fun ConteudoDaPalavra(estado: PalavraUiState) {
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                EstrelaBrilho(tamanho = 16.dp)
+                EstrelaLeitura(lendoVersiculo)
                 TextoDourado(estado.referencia, MaterialTheme.typography.titleLarge)
             }
             Text(text = estado.texto, style = EstiloVersiculo, color = MaterialTheme.colorScheme.onSurface)
             GoldenOrnamentDivider()
         }
 
-        CartaoVidro {
-            TextoDourado("Mensagem para você", MaterialTheme.typography.titleLarge)
+        CartaoVidro(destaque = lendo == ParteNarracao.MENSAGEM) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                EstrelaLeitura(lendo == ParteNarracao.MENSAGEM)
+                TextoDourado("Mensagem para você", MaterialTheme.typography.titleLarge)
+            }
             estado.paragrafos.forEach { paragrafo ->
                 Text(
                     text = paragrafo,
@@ -268,6 +311,8 @@ private fun PalavraDoDiaPreview() {
                 ),
                 userGender = Genero.FEMININO,
                 sentimentos = listOf(Sentimento.TRISTE, Sentimento.ANSIOSO, Sentimento.PREOCUPADO),
+                narracao = EstadoNarracao.Falando(ParteNarracao.VERSICULO),
+                onOuvir = {},
                 onOutroVersiculo = {},
                 onVoltarParaSentimentos = {},
                 onAbrirSobre = {}

@@ -17,6 +17,11 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Narracao neural (sherpa-onnx): so celulares ARM e o emulador x86_64
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+        }
     }
 
     buildTypes {
@@ -30,6 +35,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
+    }
+    androidResources {
+        // o modelo de voz e lido direto do APK; sem compressao carrega mais rapido
+        noCompress += "onnx"
     }
     buildFeatures {
         compose = true
@@ -49,6 +58,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.navigation.compose)
+    // Voz neural offline. Baixada por scripts/preparar-narracao.ps1 (fica na 1.13.8: a 2.0 removeu o espeak-ng)
+    implementation(files("libs/sherpa-onnx-static-link-onnxruntime-1.13.8.aar"))
     testImplementation(libs.junit)
     testImplementation(libs.org.json) // org.json real nos testes (no Android ele ja vem no sistema)
     androidTestImplementation(platform(libs.androidx.compose.bom))

@@ -68,6 +68,17 @@ fun SobreScreen(
             }
 
             CartaoVidro(modifier = Modifier.entrada(3)) {
+                TextoDourado("Narração", MaterialTheme.typography.titleLarge)
+                Text(
+                    text = "Voz neural offline \"Faber\" (Piper, domínio público CC0), " +
+                        "executada com sherpa-onnx (Apache 2.0) e eSpeak NG (GPL-3.0) para a pronúncia.\n" +
+                        "Se a voz neural não puder ser usada no aparelho, o app usa o leitor de voz do Android.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            CartaoVidro(modifier = Modifier.entrada(4)) {
                 TextoDourado("Aviso importante", MaterialTheme.typography.titleLarge)
                 Text(
                     text = "Este aplicativo oferece mensagens de conforto espiritual e reflexão. " +

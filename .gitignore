@@ -25,3 +25,7 @@ abrir-agy.bat
 *.jks
 *.keystore
 keystore.properties
+
+# Narracao: biblioteca e voz baixadas por scripts/preparar-narracao.ps1 (grandes demais para o Git)
+/app/libs/*.aar
+/app/src/main/assets/voz/

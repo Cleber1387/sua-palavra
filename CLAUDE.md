@@ -17,6 +17,9 @@ da Bíblia (BLPT, CC BY 3.0 BR) com uma mensagem personalizada e narração (TTS
 
 Fluxo de conteúdo (rodar com `python -X utf8`): `normalizar_biblia.py` → `gerar_pontuacao.py` → `validar_conteudo.py` → `exportar_para_app.py` (grava `app\src\main\assets\conteudo\trechos.json` e `mensagens.json`; o teste `ConteudoAssetsTest` confere esses arquivos).
 
+## Narração (voz)
+Depois de clonar, rode `powershell -ExecutionPolicy Bypass -File scripts\preparar-narracao.ps1 [-Voz faber-medium]`: baixa o AAR do sherpa-onnx 1.13.8 para `app\libs` e a voz para `app\src\main\assets\voz` (os dois ficam fora do Git). Não atualize para o sherpa-onnx 2.x: a 2.0 removeu o espeak-ng que as vozes Piper usam. Código em `narracao/` (`ControleNarracao`, `NarradorNeural`, `NarradorAndroid`) e `domain/RoteiroNarracao`.
+
 ## Comandos (PowerShell)
 O Java do sistema é o 8; use o JDK do Android Studio:
 ```powershell

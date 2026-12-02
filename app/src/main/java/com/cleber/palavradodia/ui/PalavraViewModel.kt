@@ -10,7 +10,10 @@ import com.cleber.palavradodia.domain.Genero
 import com.cleber.palavradodia.domain.MensagemContexto
 import com.cleber.palavradodia.domain.MensagemPersonalizadaEngine
 import com.cleber.palavradodia.domain.MotorVersiculos
+import com.cleber.palavradodia.domain.RoteiroNarracao
 import com.cleber.palavradodia.domain.Sentimento
+import com.cleber.palavradodia.narracao.ControleNarracao
+import com.cleber.palavradodia.narracao.EstadoNarracao
 import com.cleber.palavradodia.ui.navigation.Routes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -49,11 +52,39 @@ class PalavraViewModel(
     private val _estado = MutableStateFlow(PalavraUiState())
     val estado: StateFlow<PalavraUiState> = _estado.asStateFlow()
 
+    /** Estado do botao Ouvir/Parar. */
+    val narracao: StateFlow<EstadoNarracao> = ControleNarracao.estado
+
     init {
+        sortear()
+        ControleNarracao.preaquecer(application, viewModelScope)
+    }
+
+    fun outroVersiculo() {
+        ControleNarracao.parar()
         sortear()
     }
 
-    fun outroVersiculo() = sortear()
+    /** Ouvir: narra referencia, versiculo e mensagem. Se ja estiver falando, para. */
+    fun alternarNarracao() {
+        val ocupado = narracao.value is EstadoNarracao.Falando || narracao.value is EstadoNarracao.Preparando
+        if (ocupado) {
+            ControleNarracao.parar()
+            return
+        }
+        val atual = _estado.value
+        if (atual.trechoId == null) return
+        ControleNarracao.tocar(
+            context = getApplication(),
+            escopo = viewModelScope,
+            segmentos = RoteiroNarracao.montar(atual.referencia, atual.texto, atual.paragrafos)
+        )
+    }
+
+    override fun onCleared() {
+        ControleNarracao.parar()
+        super.onCleared()
+    }
 
     private fun sortear() {
         if (sorteando) return

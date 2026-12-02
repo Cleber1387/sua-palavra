@@ -158,10 +158,13 @@ private fun Navegacao(
             ) {
                 val palavraViewModel: PalavraViewModel = viewModel()
                 val estado by palavraViewModel.estado.collectAsStateWithLifecycle()
+                val narracao by palavraViewModel.narracao.collectAsStateWithLifecycle()
                 PalavraDoDiaScreen(
                     estado = estado,
                     userGender = uiState.userGender ?: Genero.MASCULINO,
                     sentimentos = palavraViewModel.sentimentos,
+                    narracao = narracao,
+                    onOuvir = palavraViewModel::alternarNarracao,
                     onOutroVersiculo = palavraViewModel::outroVersiculo,
                     onVoltarParaSentimentos = { navController.popBackStack() },
                     onAbrirSobre = {
