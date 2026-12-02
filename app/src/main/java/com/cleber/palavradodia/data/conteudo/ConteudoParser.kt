@@ -39,16 +39,18 @@ object ConteudoParser {
             return Perfil.entries.associateWith { p -> o.optJSONArray(p.chave)?.strings().orEmpty() }
         }
         fun mapa(chave: String): Map<String, List<String>> {
-            val o = m.getJSONObject(chave)
+            val o = m.optJSONObject(chave) ?: return emptyMap()
             return o.keys().asSequence().associateWith { k -> o.getJSONArray(k).strings() }
         }
         return ConteudoMensagens(
             aberturas = porPerfil("aberturas"),
             leitura = porPerfil("leitura"),
-            porSentimento = mapa("por_sentimento"),
+            acolhida = mapa("acolhida_sentimento").ifEmpty { mapa("por_sentimento") },
             explicacoesTema = mapa("explicacoes_tema"),
             fechamentos = porPerfil("fechamentos"),
-            cvv = m.getJSONObject("cvv").getString("texto")
+            cvv = m.getJSONObject("cvv").getString("texto"),
+            conselho = mapa("conselho_sentimento"),
+            bencao = mapa("bencao_sentimento")
         )
     }
 

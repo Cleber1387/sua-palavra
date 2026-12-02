@@ -22,10 +22,12 @@ data class MensagemMontada(
     val abertura: String,
     val leituraSentimentos: String,
     val explicacaoVersiculo: String,
-    val fechamento: String
+    val fechamento: String,
+    /** Cuidado para hoje: conselho ligado ao 2o ou 3o sentimento escolhido. */
+    val cuidado: String = ""
 ) {
     val paragrafos: List<String>
-        get() = listOf(abertura, leituraSentimentos, explicacaoVersiculo, fechamento)
+        get() = listOf(abertura, leituraSentimentos, explicacaoVersiculo, cuidado, fechamento)
             .filter { it.isNotBlank() }
 
     val textoCompleto: String
@@ -100,12 +102,14 @@ object MensagemPersonalizadaEngine {
         aberturaTemplate: String,
         leituraTemplate: String,
         explicacaoVersiculoTemplate: String,
-        fechamentoTemplate: String
+        fechamentoTemplate: String,
+        cuidadoTemplate: String = ""
     ): MensagemMontada = MensagemMontada(
         abertura = aplicarMarcadores(aberturaTemplate, contexto),
         leituraSentimentos = aplicarMarcadores(leituraTemplate, contexto),
         explicacaoVersiculo = aplicarMarcadores(explicacaoVersiculoTemplate, contexto),
-        fechamento = aplicarMarcadores(fechamentoTemplate, contexto)
+        fechamento = aplicarMarcadores(fechamentoTemplate, contexto),
+        cuidado = aplicarMarcadores(cuidadoTemplate, contexto)
     )
 
     /**
@@ -137,16 +141,33 @@ object MensagemPersonalizadaEngine {
         val abertura = sortear(conteudo.aberturas[perfil], "abertura:${perfil.chave}")
         val leitura = sortear(conteudo.leitura[perfil], "leitura:${perfil.chave}")
         val primeiro = contexto.sentimentos.firstOrNull()?.id
-        val fraseSentimento = sortear(primeiro?.let { conteudo.porSentimento[it] }, "sentimento:$primeiro")
+        // a mensagem nasce dos sentimentos: acolhe o 1o, cuida de um dos outros dois e abencoa o 1o
+        val acolhida = sortear(primeiro?.let { conteudo.acolhida[it] }, "acolhida:$primeiro")
         val explicacao = trecho.explicacao ?: sortear(conteudo.explicacoesTema[trecho.tema], "tema:${trecho.tema}")
-        val fechamento = sortear(conteudo.fechamentos[perfil], "fechamento:${perfil.chave}")
+
+        // entre o 2o e o 3o sentimento, cuida daquele cujos conselhos foram menos usados (empate: sorteio)
+        fun usosRecentes(s: String) = conteudo.conselho[s].orEmpty().indices.count { "conselho:$s:$it" in posicao }
+        val paraCuidar = contexto.sentimentos.drop(1).map { it.id }
+            .filter { !conteudo.conselho[it].isNullOrEmpty() }
+            .shuffled(random)
+            .minByOrNull { usosRecentes(it) }
+            ?: primeiro?.takeIf { !conteudo.conselho[it].isNullOrEmpty() }
+        val cuidado = sortear(paraCuidar?.let { conteudo.conselho[it] }, "conselho:$paraCuidar")
+
+        val bencoes = primeiro?.let { conteudo.bencao[it] }
+        val fechamento = if (!bencoes.isNullOrEmpty() && random.nextBoolean()) {
+            sortear(bencoes, "bencao:$primeiro")
+        } else {
+            sortear(conteudo.fechamentos[perfil], "fechamento:${perfil.chave}")
+        }
 
         val mensagem = montarMensagem(
             contexto = contexto,
             aberturaTemplate = abertura,
-            leituraTemplate = listOf(leitura, fraseSentimento).filter { it.isNotBlank() }.joinToString(" "),
+            leituraTemplate = listOf(leitura, acolhida).filter { it.isNotBlank() }.joinToString(" "),
             explicacaoVersiculoTemplate = explicacao,
-            fechamentoTemplate = fechamento
+            fechamentoTemplate = fechamento,
+            cuidadoTemplate = cuidado
         )
         return MensagemDoDia(
             mensagem = mensagem,

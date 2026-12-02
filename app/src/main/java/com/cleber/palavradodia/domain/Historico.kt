@@ -6,7 +6,8 @@ package com.cleber.palavradodia.domain
  */
 object Historico {
     const val MAX_TRECHOS = 400
-    const val MAX_MENSAGENS = 40
+    // ~6 frases por mensagem: guarda as ultimas ~25 mensagens para nao repetir frases tao cedo
+    const val MAX_MENSAGENS = 150
 
     fun lerTrechos(raw: String?): Map<String, Long> =
         raw.orEmpty().lineSequence()

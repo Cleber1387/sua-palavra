@@ -87,7 +87,7 @@ class MensagemPersonalizadaEngineTest {
         val conteudo = ConteudoMensagens(
             aberturas = Perfil.entries.associateWith { p -> listOf("A0 ${p.chave} {nome}", "A1 ${p.chave} {nome}") },
             leitura = Perfil.entries.associateWith { listOf("L {sentimentos}") },
-            porSentimento = mapOf("triste" to listOf("S triste")),
+            acolhida = mapOf("triste" to listOf("S triste")),
             explicacoesTema = mapOf("paz_descanso" to listOf("E {o_a} {nome}")),
             fechamentos = Perfil.entries.associateWith { listOf("F {nome}") },
             cvv = "CVV 188"
@@ -116,5 +116,43 @@ class MensagemPersonalizadaEngineTest {
             pesado, conteudo, trecho, recentes = listOf("abertura:pesado:1", "abertura:pesado:0")
         )
         assertEquals("A1 pesado Ana", todasUsadas.mensagem.abertura)
+    }
+
+    @Test
+    fun `mensagem nasce dos sentimentos - conselho do 2o ou 3o e bencao do 1o`() {
+        val conteudo = ConteudoMensagens(
+            aberturas = Perfil.entries.associateWith { listOf("A") },
+            leitura = Perfil.entries.associateWith { listOf("L") },
+            acolhida = mapOf("magoado" to listOf("acolhe mágoa")),
+            explicacoesTema = mapOf("paz_descanso" to listOf("E")),
+            fechamentos = Perfil.entries.associateWith { listOf("F geral") },
+            cvv = "CVV",
+            conselho = mapOf(
+                "magoado" to listOf("conselho mágoa"),
+                "ansioso" to listOf("conselho ansiedade {nome}"),
+                "medo" to listOf("conselho medo")
+            ),
+            bencao = mapOf("magoado" to listOf("bênção mágoa {nome}"))
+        )
+        val trecho = Trecho("PSA 4:8", "Salmos 4:8", "texto", List(12) { 1 }, "paz_descanso", null)
+        val ctx = MensagemContexto("Ana", Genero.FEMININO, listOf(Sentimento.MAGOADO, Sentimento.ANSIOSO, Sentimento.MEDO))
+
+        val cuidados = mutableSetOf<String>()
+        val fechamentos = mutableSetOf<String>()
+        repeat(60) { semente ->
+            val msg = MensagemPersonalizadaEngine.montarDoDia(ctx, conteudo, trecho, random = kotlin.random.Random(semente)).mensagem
+            assertEquals("L acolhe mágoa", msg.leituraSentimentos)
+            cuidados += msg.cuidado
+            fechamentos += msg.fechamento
+            assertEquals(5, msg.paragrafos.size)
+        }
+        // o conselho vem do 2o ou do 3o sentimento (nunca do 1o, que ja foi acolhido)
+        assertEquals(setOf("conselho ansiedade Ana", "conselho medo"), cuidados)
+        // o fechamento alterna entre o geral e a bencao do 1o sentimento
+        assertEquals(setOf("F geral", "bênção mágoa Ana"), fechamentos)
+
+        // se o conselho da ansiedade foi usado ha pouco, o do medo tem prioridade
+        val comHistorico = MensagemPersonalizadaEngine.montarDoDia(ctx, conteudo, trecho, recentes = listOf("conselho:ansioso:0"))
+        assertEquals("conselho medo", comHistorico.mensagem.cuidado)
     }
 }

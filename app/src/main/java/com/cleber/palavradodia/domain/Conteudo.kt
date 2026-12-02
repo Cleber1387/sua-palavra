@@ -32,14 +32,20 @@ enum class Perfil(val chave: String) {
     }
 }
 
-/** Textos de mensagens.json, ja separados por perfil, sentimento e tema. */
+/**
+ * Textos de mensagens.json, ja separados por perfil, sentimento e tema.
+ * Por sentimento ha tres grupos, para a mensagem nascer do que o usuario escolheu:
+ * [acolhida] (1o sentimento), [conselho] (2o ou 3o) e [bencao] (fechamento para o 1o).
+ */
 data class ConteudoMensagens(
     val aberturas: Map<Perfil, List<String>>,
     val leitura: Map<Perfil, List<String>>,
-    val porSentimento: Map<String, List<String>>,
+    val acolhida: Map<String, List<String>>,
     val explicacoesTema: Map<String, List<String>>,
     val fechamentos: Map<Perfil, List<String>>,
-    val cvv: String
+    val cvv: String,
+    val conselho: Map<String, List<String>> = emptyMap(),
+    val bencao: Map<String, List<String>> = emptyMap()
 )
 
 /** Todo o conteudo do app carregado dos assets. */

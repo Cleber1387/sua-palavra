@@ -1,7 +1,7 @@
 # Palavra do Dia — guia para continuar o trabalho
 
 App Android pessoal (Kotlin + Jetpack Compose + Material 3, MVVM), 100% offline.
-O usuário cadastra nome e gênero, escolhe exatamente 3 de 11 sentimentos e recebe um trecho
+O usuário cadastra nome e gênero, escolhe exatamente 3 de 12 sentimentos e recebe um trecho
 da Bíblia (BLPT, CC BY 3.0 BR) com uma mensagem personalizada e narração (TTS).
 
 ## Onde fica cada coisa
@@ -13,7 +13,7 @@ da Bíblia (BLPT, CC BY 3.0 BR) com uma mensagem personalizada e narração (TTS
   - `conteudo\ferramentas\normalizar_biblia.py` — reconstrói o JSON a partir do USFM e aplica `correcoes_biblia.py` (130 correções de digitação).
   - `conteudo\ferramentas\gerar_pontuacao.py` — expansão + filtros → `saida\versiculos_pontuados.json`. Só entram lista ouro + `revisao\aprovados.txt`.
   - `conteudo\ferramentas\validar_conteudo.py` — confere os dois JSON de `saida\` e gera `revisao\amostras_mensagens.txt`.
-  - `conteudo\saida\` — `versiculos_pontuados.json` (583 trechos; campos `l c i f n t x o r`, ver `legenda`) e `mensagens.json` (aberturas/leitura/fechamentos por perfil positivo|pesado|misto, frase por sentimento, explicações por tema, CVV). Vão para `app\src\main\assets` na Fase 6.
+  - `conteudo\saida\` — `versiculos_pontuados.json` (583 trechos; campos `l c i f n t x o r`, ver `legenda`) e `mensagens.json` (449 textos: aberturas/leitura/fechamentos por perfil positivo|pesado|misto; por sentimento `acolhida_sentimento`, `conselho_sentimento`, `bencao_sentimento`; explicações por tema; CVV). Novos textos por sentimento ficam em `ferramentas\mensagens_sentimentos.py` e entram com `ampliar_mensagens.py`.. Vão para `app\src\main\assets` na Fase 6.
 
 Fluxo de conteúdo (rodar com `python -X utf8`): `normalizar_biblia.py` → `gerar_pontuacao.py` → `validar_conteudo.py` → `exportar_para_app.py` (grava `app\src\main\assets\conteudo\trechos.json` e `mensagens.json`; o teste `ConteudoAssetsTest` confere esses arquivos).
 

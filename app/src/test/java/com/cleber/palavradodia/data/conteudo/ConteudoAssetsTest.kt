@@ -31,6 +31,16 @@ class ConteudoAssetsTest {
     }
 
     @Test
+    fun `cada sentimento tem acolhida, conselho e bencao proprios`() {
+        val m = conteudo.mensagens
+        for (s in Sentimento.entries) {
+            assertTrue("acolhida ${s.id}", m.acolhida[s.id].orEmpty().size >= 5)
+            assertTrue("conselho ${s.id}", m.conselho[s.id].orEmpty().size >= 5)
+            assertTrue("bencao ${s.id}", m.bencao[s.id].orEmpty().size >= 5)
+        }
+    }
+
+    @Test
     fun `toda combinacao de 3 sentimentos tem pelo menos 40 trechos`() {
         val n = conteudo.sentimentos.size
         for (a in 0 until n) for (b in a + 1 until n) for (c in b + 1 until n) {
@@ -52,7 +62,7 @@ class ConteudoAssetsTest {
                     MensagemContexto("Maria", genero, sentimentos), conteudo.mensagens, trecho, random = rnd
                 ).mensagem
                 assertFalse("${trecho.id}: ${msg.textoCompleto}", msg.textoCompleto.contains('{') || msg.textoCompleto.contains('}'))
-                assertTrue(msg.paragrafos.size == 4)
+                assertEquals("abertura, leitura, explicacao, cuidado e fechamento", 5, msg.paragrafos.size)
             }
         }
         // todas as explicacoes da lista ouro, nos dois generos
