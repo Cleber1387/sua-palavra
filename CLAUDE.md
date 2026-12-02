@@ -1,0 +1,38 @@
+# Palavra do Dia — guia para continuar o trabalho
+
+App Android pessoal (Kotlin + Jetpack Compose + Material 3, MVVM), 100% offline.
+O usuário cadastra nome e gênero, escolhe exatamente 3 de 11 sentimentos e recebe um trecho
+da Bíblia (BLPT, CC BY 3.0 BR) com uma mensagem personalizada e narração (TTS).
+
+## Onde fica cada coisa
+- **Código do app:** `C:\dev\palavra-do-dia` (fora do OneDrive de propósito — o Gradle gera milhares de arquivos).
+- **Plano, progresso e conteúdo:** `C:\Users\clebe\OneDrive\Desktop\palavra do dia\`
+  - `PLANO.md` (decisões e arquitetura) e `PROGRESSO.md` (checklist + diário) — **ler os dois antes de começar** e atualizar o `PROGRESSO.md` ao final de cada etapa.
+  - `conteudo\biblia\biblia_blpt.json` — Bíblia inteira (66 livros, 31.100 versículos). Formato: `livros[].{id, nome, capitulos[][]}` (índices base 0; versículo ausente = `""`).
+  - `conteudo\ferramentas\lista_ouro.py` — 272 trechos curados: `(livro, cap, v_ini, v_fim, {sentimento: 1..3}, tema, explicacao)`.
+  - `conteudo\ferramentas\normalizar_biblia.py` — reconstrói o JSON a partir do USFM.
+  - `conteudo\revisao\ouro_conferencia.txt` — listagem da lista ouro com o texto bíblico, para revisão.
+
+## Comandos (PowerShell)
+O Java do sistema é o 8; use o JDK do Android Studio:
+```powershell
+$env:JAVA_HOME='C:\Program Files\Android\Android Studio\jbr'; .\gradlew.bat testDebugUnitTest assembleDebug
+```
+APK de debug: `app\build\outputs\apk\debug\app-debug.apk`. Emulador: `Medium_Phone_API_37.0`.
+Git não está no PATH: `$env:LOCALAPPDATA\GitHubDesktop\app-3.7.1\resources\app\git\cmd\git.exe`.
+
+## Código (pacote `com.cleber.palavradodia`)
+- `domain/` — `Sentimento` (11, com flexão de gênero e ordem de marcação), `Genero`, `SaudacaoHelper`,
+  `MensagemPersonalizadaEngine` (marcadores abaixo).
+- `data/preferences/UserPreferencesRepository` — DataStore: tema, nome, gênero. (Histórico de versículos ainda não existe.)
+- `ui/` — `MainViewModel`, `navigation/Routes`, telas `BoasVindas`, `Inicio`, `PalavraDoDia` (ainda com textos de prévia), `Sobre`.
+
+## Marcadores de texto (mensagens e explicações)
+`{nome}`, `{ele_ela}`, `{Ele_Ela}`, `{dele_dela}`, `{nele_nela}`, `{o_a}`, `{O_A}` (início de frase), `{ao_a}`,
+`{do_da}`, `{no_na}`, `{pelo_pela}`, `{um_uma}`, `{seu_sua}`, `{sent1}`..`{sent3}`, `{sentimentos}` e pares livres `{masc|fem}`.
+Cuidado: `{seu_sua}`/`{seu|sua}` concorda com o **substantivo**, não com a pessoa ("o seu dia" sempre).
+
+## Convenções
+- Textos de interface e comentários em português; tom gentil, sem prometer cura nem diagnosticar.
+- Mínimo API 26; tudo offline; sem permissões de internet.
+- Não publicar `abrir-agy.bat`, `local.properties` nem chaves de assinatura.

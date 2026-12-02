@@ -1,0 +1,150 @@
+package com.cleber.palavradodia
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.cleber.palavradodia.data.preferences.ThemeMode
+import com.cleber.palavradodia.domain.Genero
+import com.cleber.palavradodia.domain.Sentimento
+import com.cleber.palavradodia.ui.MainViewModel
+import com.cleber.palavradodia.ui.navigation.Routes
+import com.cleber.palavradodia.ui.screens.BoasVindasScreen
+import com.cleber.palavradodia.ui.screens.InicioScreen
+import com.cleber.palavradodia.ui.screens.PalavraDoDiaScreen
+import com.cleber.palavradodia.ui.screens.SobreScreen
+import com.cleber.palavradodia.ui.theme.PalavraDoDiaTheme
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            PalavraDoDiaApp()
+        }
+    }
+}
+
+@Composable
+fun PalavraDoDiaApp(
+    mainViewModel: MainViewModel = viewModel()
+) {
+    val uiState by mainViewModel.uiState.collectAsStateWithLifecycle()
+    val systemDark = isSystemInDarkTheme()
+    val isDarkTheme = when (uiState.themeMode) {
+        ThemeMode.SYSTEM -> systemDark
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+
+    PalavraDoDiaTheme(darkTheme = isDarkTheme) {
+        if (!uiState.isLoaded) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = MaterialTheme.colorScheme.background
+            ) {}
+            return@PalavraDoDiaTheme
+        }
+
+        val navController = rememberNavController()
+        val startDestination = remember {
+            if (uiState.hasCompletedRegistration) Routes.INICIO else Routes.BOAS_VINDAS
+        }
+
+        NavHost(
+            navController = navController,
+            startDestination = startDestination
+        ) {
+            composable(Routes.BOAS_VINDAS) {
+                val isEditing = navController.previousBackStackEntry != null
+                BoasVindasScreen(
+                    initialName = uiState.userName,
+                    initialGender = uiState.userGender,
+                    isEditing = isEditing,
+                    onSalvarPerfil = { nome, genero ->
+                        mainViewModel.saveUserProfile(nome, genero) {
+                            if (isEditing) {
+                                navController.popBackStack()
+                            } else {
+                                navController.navigate(Routes.INICIO) {
+                                    popUpTo(Routes.BOAS_VINDAS) { inclusive = true }
+                                    launchSingleTop = true
+                                }
+                            }
+                        }
+                    },
+                    onVoltar = if (isEditing) {
+                        { navController.popBackStack() }
+                    } else {
+                        null
+                    }
+                )
+            }
+            composable(Routes.INICIO) {
+                InicioScreen(
+                    userName = uiState.userName,
+                    userGender = uiState.userGender,
+                    isDarkTheme = isDarkTheme,
+                    onToggleTheme = { mainViewModel.toggleTheme(isDarkTheme) },
+                    onEditarNome = {
+                        navController.navigate(Routes.BOAS_VINDAS) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onReceberPalavra = { selecionados ->
+                        navController.navigate(Routes.palavraDoDia(selecionados)) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onAbrirSobre = {
+                        navController.navigate(Routes.SOBRE) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+            composable(
+                route = Routes.PALAVRA_DO_DIA_PATTERN,
+                arguments = listOf(
+                    navArgument(Routes.ARG_SENTIMENTOS) {
+                        type = NavType.StringType
+                    }
+                )
+            ) { backStackEntry ->
+                val raw = backStackEntry.arguments?.getString(Routes.ARG_SENTIMENTOS)
+                val sentimentos = Sentimento.deserializar(raw)
+                PalavraDoDiaScreen(
+                    userName = uiState.userName,
+                    userGender = uiState.userGender ?: Genero.MASCULINO,
+                    sentimentos = sentimentos,
+                    onVoltarParaSentimentos = { navController.popBackStack() },
+                    onAbrirSobre = {
+                        navController.navigate(Routes.SOBRE) {
+                            launchSingleTop = true
+                        }
+                    }
+                )
+            }
+            composable(Routes.SOBRE) {
+                SobreScreen(
+                    onVoltar = { navController.popBackStack() }
+                )
+            }
+        }
+    }
+}
