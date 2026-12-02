@@ -102,12 +102,16 @@ fun TextoDourado(
     texto: String,
     estilo: TextStyle,
     modifier: Modifier = Modifier,
-    alinhamento: TextAlign? = null
+    alinhamento: TextAlign? = null,
+    maxLinhas: Int = Int.MAX_VALUE
 ) {
     Text(
         text = texto,
         style = estilo.copy(brush = LocalGoldColors.current.brushTexto),
         textAlign = alinhamento,
+        maxLines = maxLinhas,
+        overflow = if (maxLinhas == Int.MAX_VALUE) androidx.compose.ui.text.style.TextOverflow.Clip
+        else androidx.compose.ui.text.style.TextOverflow.Ellipsis,
         modifier = modifier
     )
 }

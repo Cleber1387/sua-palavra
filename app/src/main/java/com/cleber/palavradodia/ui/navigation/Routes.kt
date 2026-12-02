@@ -12,6 +12,7 @@ object Routes {
     const val PALAVRA_DO_DIA_PATTERN = "palavra_do_dia/{$ARG_SENTIMENTOS}"
     const val SOBRE = "sobre"
     const val PRIVACIDADE = "privacidade"
+    const val CONFIGURACOES = "configuracoes"
 
     fun palavraDoDia(sentimentos: List<Sentimento>): String =
         "palavra_do_dia/${Sentimento.serializar(sentimentos)}"

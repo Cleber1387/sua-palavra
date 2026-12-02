@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.cleber.palavradodia.data.preferences.ThemeMode
 import com.cleber.palavradodia.data.preferences.UserPreferencesRepository
 import com.cleber.palavradodia.domain.Genero
+import com.cleber.palavradodia.domain.TamanhoTexto
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -19,7 +20,8 @@ data class MainUiState(
     val isLoaded: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val userName: String? = null,
-    val userGender: Genero? = null
+    val userGender: Genero? = null,
+    val tamanhoTexto: TamanhoTexto = TamanhoTexto.PADRAO
 ) {
     val hasCompletedRegistration: Boolean
         get() = !userName.isNullOrBlank() && userGender != null
@@ -38,7 +40,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 isLoaded = true,
                 themeMode = prefs.themeMode,
                 userName = prefs.userName,
-                userGender = prefs.userGender
+                userGender = prefs.userGender,
+                tamanhoTexto = prefs.tamanhoTexto
             )
         }
         .stateIn(
@@ -52,6 +55,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             repository.setThemeMode(nextMode)
         }
+    }
+
+    fun setTema(modo: ThemeMode) {
+        viewModelScope.launch { repository.setThemeMode(modo) }
+    }
+
+    fun setTamanhoTexto(tamanho: TamanhoTexto) {
+        viewModelScope.launch { repository.setTamanhoTexto(tamanho) }
     }
 
     fun saveUserProfile(name: String, gender: Genero, onSaved: () -> Unit = {}) {

@@ -14,6 +14,9 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.IntOffset
@@ -34,6 +37,7 @@ import com.cleber.palavradodia.ui.navigation.Routes
 import com.cleber.palavradodia.ui.screens.BoasVindasScreen
 import com.cleber.palavradodia.ui.screens.InicioScreen
 import com.cleber.palavradodia.ui.screens.PalavraDoDiaScreen
+import com.cleber.palavradodia.ui.screens.ConfiguracoesScreen
 import com.cleber.palavradodia.ui.screens.PrivacidadeScreen
 import com.cleber.palavradodia.ui.screens.SobreScreen
 import com.cleber.palavradodia.ui.theme.PalavraDoDiaTheme
@@ -64,7 +68,13 @@ fun PalavraDoDiaApp(
         // O ceu fica fixo atras de todas as telas; so o conteudo transiciona.
         FundoCeu {
             if (uiState.isLoaded) {
-                Navegacao(uiState = uiState, isDarkTheme = isDarkTheme, mainViewModel = mainViewModel)
+                // Tamanho do texto (Configuracoes): multiplica a escala de fonte do proprio Android
+                val densidade = LocalDensity.current
+                CompositionLocalProvider(
+                    LocalDensity provides Density(densidade.density, densidade.fontScale * uiState.tamanhoTexto.escala)
+                ) {
+                    Navegacao(uiState = uiState, isDarkTheme = isDarkTheme, mainViewModel = mainViewModel)
+                }
             }
         }
     }
@@ -149,7 +159,8 @@ private fun Navegacao(
                         navController.navigate(Routes.SOBRE) {
                             launchSingleTop = true
                         }
-                    }
+                    },
+                    onAbrirConfiguracoes = { navController.navigate(Routes.CONFIGURACOES) { launchSingleTop = true } },
                 )
             }
             composable(
@@ -175,7 +186,17 @@ private fun Navegacao(
                         navController.navigate(Routes.SOBRE) {
                             launchSingleTop = true
                         }
-                    }
+                    },
+                    onAbrirConfiguracoes = { navController.navigate(Routes.CONFIGURACOES) { launchSingleTop = true } },
+                )
+            }
+            composable(Routes.CONFIGURACOES) {
+                ConfiguracoesScreen(
+                    tamanhoTexto = uiState.tamanhoTexto,
+                    tema = uiState.themeMode,
+                    onTamanhoTexto = mainViewModel::setTamanhoTexto,
+                    onTema = mainViewModel::setTema,
+                    onVoltar = { navController.popBackStack() }
                 )
             }
             composable(Routes.SOBRE) {

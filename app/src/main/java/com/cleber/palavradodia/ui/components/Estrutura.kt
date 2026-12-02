@@ -71,7 +71,7 @@ fun BarraSuperior(
             title = {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (onVoltar == null) EstrelaBrilho(tamanho = 16.dp)
-                    TextoDourado(titulo, MaterialTheme.typography.titleLarge)
+                    TextoDourado(titulo, MaterialTheme.typography.titleLarge, maxLinhas = 1)
                 }
             },
             navigationIcon = {

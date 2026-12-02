@@ -72,6 +72,7 @@ fun InicioScreen(
     onEditarNome: () -> Unit,
     onReceberPalavra: (List<Sentimento>) -> Unit,
     onAbrirSobre: () -> Unit,
+    onAbrirConfiguracoes: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     var horaAtual by remember { mutableStateOf(LocalTime.now()) }
@@ -99,6 +100,12 @@ fun InicioScreen(
                     descricao = if (isDarkTheme) "Mudar para tema claro" else "Mudar para tema escuro",
                     onClick = onToggleTheme,
                     icone = { escuro -> painterResource(if (escuro) R.drawable.ic_light_mode else R.drawable.ic_dark_mode) }
+                )
+                IconeAnimado(
+                    estado = Unit,
+                    descricao = "Configurações",
+                    onClick = onAbrirConfiguracoes,
+                    icone = { painterResource(R.drawable.ic_configuracoes) }
                 )
                 IconeAnimado(
                     estado = Unit,

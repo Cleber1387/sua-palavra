@@ -87,6 +87,7 @@ fun PalavraDoDiaScreen(
     onOutroVersiculo: () -> Unit,
     onVoltarParaSentimentos: () -> Unit,
     onAbrirSobre: () -> Unit,
+    onAbrirConfiguracoes: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val gold = LocalGoldColors.current
@@ -101,6 +102,12 @@ fun PalavraDoDiaScreen(
         containerColor = Color.Transparent,
         topBar = {
             BarraSuperior(titulo = "Palavra de hoje", onVoltar = onVoltarParaSentimentos) {
+                IconeAnimado(
+                    estado = Unit,
+                    descricao = "Configurações",
+                    onClick = onAbrirConfiguracoes,
+                    icone = { painterResource(R.drawable.ic_configuracoes) }
+                )
                 IconeAnimado(
                     estado = Unit,
                     descricao = "Sobre o aplicativo",

@@ -8,6 +8,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.cleber.palavradodia.domain.Genero
 import com.cleber.palavradodia.domain.Historico
+import com.cleber.palavradodia.domain.TamanhoTexto
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -29,7 +30,8 @@ enum class ThemeMode {
 data class UserPreferences(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val userName: String? = null,
-    val userGender: Genero? = null
+    val userGender: Genero? = null,
+    val tamanhoTexto: TamanhoTexto = TamanhoTexto.PADRAO
 )
 
 /**
@@ -43,6 +45,11 @@ class UserPreferencesRepository(private val context: Context) {
         val USER_GENDER = stringPreferencesKey("user_gender")
         val HISTORICO_TRECHOS = stringPreferencesKey("historico_trechos")
         val HISTORICO_MENSAGENS = stringPreferencesKey("historico_mensagens")
+        val TAMANHO_TEXTO = stringPreferencesKey("tamanho_texto")
+    }
+
+    suspend fun setTamanhoTexto(tamanho: TamanhoTexto) {
+        context.dataStore.edit { prefs -> prefs[Keys.TAMANHO_TEXTO] = tamanho.name }
     }
 
     /** Quando cada trecho foi mostrado pela ultima vez (id -> ms). */
@@ -73,7 +80,8 @@ class UserPreferencesRepository(private val context: Context) {
         UserPreferences(
             themeMode = themeMode,
             userName = userName,
-            userGender = userGender
+            userGender = userGender,
+            tamanhoTexto = TamanhoTexto.porNome(prefs[Keys.TAMANHO_TEXTO])
         )
     }
 
