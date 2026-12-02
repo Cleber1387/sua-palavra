@@ -1,5 +1,6 @@
 package com.cleber.palavradodia.ui.components
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -7,20 +8,20 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.cleber.palavradodia.ui.theme.LocalGoldColors
 
-/**
- * Filete dourado sutil usado como detalhe visual de destaque.
- */
+/** Filete dourado em gradiente, usado como detalhe de destaque. */
 @Composable
 fun GoldenAccentLine(
     modifier: Modifier = Modifier,
@@ -31,13 +32,35 @@ fun GoldenAccentLine(
         modifier = modifier
             .height(thickness)
             .clip(RoundedCornerShape(50))
-            .background(gold.accent)
+            .background(Brush.horizontalGradient(gold.gradiente))
     )
 }
 
-/**
- * Ornamento horizontal simples com ponto central dourado para separar cabecalhos ou secoes.
- */
+/** Estrela de quatro pontas (o "brilho" da identidade visual). */
+@Composable
+fun EstrelaBrilho(
+    modifier: Modifier = Modifier,
+    tamanho: Dp = 14.dp,
+    cor: Color = LocalGoldColors.current.accent
+) {
+    Canvas(modifier = modifier.size(tamanho)) {
+        val c = Offset(size.width / 2, size.height / 2)
+        val r = size.minDimension / 2
+        val i = r * 0.22f
+        val estrela = Path().apply {
+            moveTo(c.x, c.y - r)
+            quadraticTo(c.x + i, c.y - i, c.x + r, c.y)
+            quadraticTo(c.x + i, c.y + i, c.x, c.y + r)
+            quadraticTo(c.x - i, c.y + i, c.x - r, c.y)
+            quadraticTo(c.x - i, c.y - i, c.x, c.y - r)
+            close()
+        }
+        drawCircle(cor.copy(alpha = 0.18f), radius = r * 0.9f, center = c)
+        drawPath(estrela, cor)
+    }
+}
+
+/** Ornamento horizontal: linhas douradas que somem nas pontas e uma estrela no centro. */
 @Composable
 fun GoldenOrnamentDivider(
     modifier: Modifier = Modifier
@@ -52,34 +75,32 @@ fun GoldenOrnamentDivider(
             modifier = Modifier
                 .weight(1f)
                 .height(1.dp)
-                .background(gold.accent.copy(alpha = 0.45f))
+                .background(Brush.horizontalGradient(listOf(Color.Transparent, gold.accent.copy(alpha = 0.7f))))
         )
-        Box(
-            modifier = Modifier
-                .size(6.dp)
-                .clip(CircleShape)
-                .background(gold.accent)
-        )
+        EstrelaBrilho(tamanho = 14.dp)
         Box(
             modifier = Modifier
                 .weight(1f)
                 .height(1.dp)
-                .background(gold.accent.copy(alpha = 0.45f))
+                .background(Brush.horizontalGradient(listOf(gold.accent.copy(alpha = 0.7f), Color.Transparent)))
         )
     }
 }
 
-/**
- * Linha dourada sutil abaixo da barra superior como assinatura visual do app.
- */
+/** Linha dourada sutil abaixo da barra superior, mais forte no centro. */
 @Composable
 fun GoldenTopBarDivider(
     modifier: Modifier = Modifier
 ) {
     val gold = LocalGoldColors.current
-    HorizontalDivider(
-        modifier = modifier,
-        thickness = 1.dp,
-        color = gold.accent.copy(alpha = 0.4f)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(1.dp)
+            .background(
+                Brush.horizontalGradient(
+                    listOf(Color.Transparent, gold.accent.copy(alpha = 0.55f), Color.Transparent)
+                )
+            )
     )
 }

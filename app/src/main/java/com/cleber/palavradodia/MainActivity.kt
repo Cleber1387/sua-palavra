@@ -4,14 +4,19 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
@@ -23,6 +28,7 @@ import com.cleber.palavradodia.data.preferences.ThemeMode
 import com.cleber.palavradodia.domain.Genero
 import com.cleber.palavradodia.domain.Sentimento
 import com.cleber.palavradodia.ui.MainViewModel
+import com.cleber.palavradodia.ui.components.FundoCeu
 import com.cleber.palavradodia.ui.navigation.Routes
 import com.cleber.palavradodia.ui.screens.BoasVindasScreen
 import com.cleber.palavradodia.ui.screens.InicioScreen
@@ -53,22 +59,45 @@ fun PalavraDoDiaApp(
     }
 
     PalavraDoDiaTheme(darkTheme = isDarkTheme) {
-        if (!uiState.isLoaded) {
-            Surface(
-                modifier = Modifier.fillMaxSize(),
-                color = MaterialTheme.colorScheme.background
-            ) {}
-            return@PalavraDoDiaTheme
+        // O ceu fica fixo atras de todas as telas; so o conteudo transiciona.
+        FundoCeu {
+            if (uiState.isLoaded) {
+                Navegacao(uiState = uiState, isDarkTheme = isDarkTheme, mainViewModel = mainViewModel)
+            }
         }
+    }
+}
 
+private const val DURACAO_TRANSICAO = 420
+
+@Composable
+private fun Navegacao(
+    uiState: com.cleber.palavradodia.ui.MainUiState,
+    isDarkTheme: Boolean,
+    mainViewModel: MainViewModel
+) {
         val navController = rememberNavController()
         val startDestination = remember {
             if (uiState.hasCompletedRegistration) Routes.INICIO else Routes.BOAS_VINDAS
         }
+        val curva = tween<IntOffset>(DURACAO_TRANSICAO, easing = FastOutSlowInEasing)
+        val curvaFade = tween<Float>(DURACAO_TRANSICAO)
 
         NavHost(
             navController = navController,
-            startDestination = startDestination
+            startDestination = startDestination,
+            enterTransition = {
+                slideInHorizontally(curva) { it / 4 } + fadeIn(curvaFade) + scaleIn(curvaFade, initialScale = 0.96f)
+            },
+            exitTransition = {
+                slideOutHorizontally(curva) { -it / 6 } + fadeOut(curvaFade)
+            },
+            popEnterTransition = {
+                slideInHorizontally(curva) { -it / 6 } + fadeIn(curvaFade)
+            },
+            popExitTransition = {
+                slideOutHorizontally(curva) { it / 4 } + fadeOut(curvaFade) + scaleOut(curvaFade, targetScale = 0.96f)
+            }
         ) {
             composable(Routes.BOAS_VINDAS) {
                 val isEditing = navController.previousBackStackEntry != null
@@ -146,5 +175,4 @@ fun PalavraDoDiaApp(
                 )
             }
         }
-    }
 }

@@ -1,34 +1,30 @@
 package com.cleber.palavradodia.ui.screens
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.cleber.palavradodia.R
@@ -36,16 +32,25 @@ import com.cleber.palavradodia.domain.Genero
 import com.cleber.palavradodia.domain.MensagemContexto
 import com.cleber.palavradodia.domain.MensagemPersonalizadaEngine
 import com.cleber.palavradodia.domain.Sentimento
+import com.cleber.palavradodia.ui.components.BarraSuperior
+import com.cleber.palavradodia.ui.components.BotaoContorno
+import com.cleber.palavradodia.ui.components.BotaoDourado
+import com.cleber.palavradodia.ui.components.CartaoVidro
+import com.cleber.palavradodia.ui.components.EstrelaBrilho
+import com.cleber.palavradodia.ui.components.FundoCeu
 import com.cleber.palavradodia.ui.components.GoldenOrnamentDivider
-import com.cleber.palavradodia.ui.components.GoldenTopBarDivider
+import com.cleber.palavradodia.ui.components.IconeAnimado
+import com.cleber.palavradodia.ui.components.TextoDourado
+import com.cleber.palavradodia.ui.components.entrada
+import com.cleber.palavradodia.ui.theme.EstiloVersiculo
 import com.cleber.palavradodia.ui.theme.LocalGoldColors
 import com.cleber.palavradodia.ui.theme.PalavraDoDiaTheme
 
 /**
- * Esqueleto da tela da Palavra do Dia.
- * Motor de versiculos, explicacao personalizada do versiculo e narracao (TTS) serao conectados na Fase 6.
+ * Tela da Palavra do Dia (visual final; o conteudo real entra na Fase 6:
+ * motor de versiculos, explicacao personalizada e narracao).
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PalavraDoDiaScreen(
     userName: String?,
@@ -58,38 +63,21 @@ fun PalavraDoDiaScreen(
     val gold = LocalGoldColors.current
     val mensagemPrevia = remember(userName, userGender, sentimentos) {
         MensagemPersonalizadaEngine.montarPreviaFaseAtual(
-            MensagemContexto(
-                nome = userName,
-                genero = userGender,
-                sentimentos = sentimentos
-            )
+            MensagemContexto(nome = userName, genero = userGender, sentimentos = sentimentos)
         )
     }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = Color.Transparent,
         topBar = {
-            Column {
-                TopAppBar(
-                    title = { Text(text = "Sua palavra") },
-                    navigationIcon = {
-                        IconButton(onClick = onVoltarParaSentimentos) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_arrow_back),
-                                contentDescription = "Voltar"
-                            )
-                        }
-                    },
-                    actions = {
-                        IconButton(onClick = onAbrirSobre) {
-                            Icon(
-                                painter = painterResource(id = R.drawable.ic_info),
-                                contentDescription = "Sobre o aplicativo"
-                            )
-                        }
-                    }
+            BarraSuperior(titulo = "Sua palavra", onVoltar = onVoltarParaSentimentos) {
+                IconeAnimado(
+                    estado = Unit,
+                    descricao = "Sobre o aplicativo",
+                    onClick = onAbrirSobre,
+                    icone = { painterResource(R.drawable.ic_info) }
                 )
-                GoldenTopBarDivider()
             }
         }
     ) { innerPadding ->
@@ -98,105 +86,75 @@ fun PalavraDoDiaScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+                .padding(horizontal = 22.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             if (sentimentos.isNotEmpty()) {
                 FlowRow(
+                    modifier = Modifier.entrada(0),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     sentimentos.forEachIndexed { index, sentimento ->
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
-                        ) {
-                            Text(
-                                text = "${index + 1}º ${sentimento.rotulo(userGender)}",
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
-                            )
-                        }
+                        Text(
+                            text = "${index + 1}º ${sentimento.rotulo(userGender)}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = gold.text,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(gold.vidro)
+                                .border(1.dp, gold.bordaVidro, RoundedCornerShape(50))
+                                .padding(horizontal = 12.dp, vertical = 6.dp)
+                        )
                     }
                 }
             }
 
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
-                ),
-                border = BorderStroke(1.5.dp, gold.accent.copy(alpha = 0.75f))
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Text(
-                        text = "Referência do versículo",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = gold.text
-                    )
-                    GoldenOrnamentDivider()
-                    Text(
-                        text = "O trecho bíblico escolhido para os seus sentimentos aparecerá aqui na Fase 6.",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
+            CartaoVidro(destaque = true, preenchimento = 24.dp, modifier = Modifier.entrada(1)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    EstrelaBrilho(tamanho = 16.dp)
+                    TextoDourado("Referência do versículo", MaterialTheme.typography.titleMedium)
                 }
+                Text(
+                    text = "O trecho bíblico escolhido para os seus sentimentos aparecerá aqui na Fase 6.",
+                    style = EstiloVersiculo,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                GoldenOrnamentDivider()
             }
 
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceContainer
-                ),
-                border = BorderStroke(1.dp, gold.accent.copy(alpha = 0.45f))
-            ) {
-                Column(
-                    modifier = Modifier.padding(18.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
+            CartaoVidro(modifier = Modifier.entrada(2)) {
+                TextoDourado("Mensagem para você", MaterialTheme.typography.titleLarge)
+                mensagemPrevia.paragrafos.forEach { paragrafo ->
                     Text(
-                        text = "Mensagem para você",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = gold.text
-                    )
-                    Text(
-                        text = mensagemPrevia.textoCompleto,
+                        text = paragrafo,
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(4.dp))
 
-            Button(
+            BotaoDourado(
+                texto = "Ouvir (em breve)",
                 onClick = {},
                 enabled = false,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = "Ouvir (em breve)")
-            }
-
-            OutlinedButton(
+                icone = painterResource(R.drawable.ic_volume),
+                modifier = Modifier.fillMaxWidth().entrada(3)
+            )
+            BotaoContorno(
+                texto = "Outro versículo (em breve)",
                 onClick = {},
                 enabled = false,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = "Outro versículo (em breve)")
-            }
-
-            OutlinedButton(
+                icone = painterResource(R.drawable.ic_renovar),
+                modifier = Modifier.fillMaxWidth().entrada(4)
+            )
+            BotaoContorno(
+                texto = "Escolher outros sentimentos",
                 onClick = onVoltarParaSentimentos,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text(text = "Escolher outros sentimentos")
-            }
+                modifier = Modifier.fillMaxWidth().entrada(5)
+            )
         }
     }
 }
@@ -204,13 +162,15 @@ fun PalavraDoDiaScreen(
 @Preview(showBackground = true)
 @Composable
 private fun PalavraDoDiaPreview() {
-    PalavraDoDiaTheme {
-        PalavraDoDiaScreen(
-            userName = "Maria",
-            userGender = Genero.FEMININO,
-            sentimentos = listOf(Sentimento.DOENTE, Sentimento.ANSIOSO, Sentimento.PREOCUPADO),
-            onVoltarParaSentimentos = {},
-            onAbrirSobre = {}
-        )
+    PalavraDoDiaTheme(darkTheme = true) {
+        FundoCeu {
+            PalavraDoDiaScreen(
+                userName = "Maria",
+                userGender = Genero.FEMININO,
+                sentimentos = listOf(Sentimento.DOENTE, Sentimento.ANSIOSO, Sentimento.PREOCUPADO),
+                onVoltarParaSentimentos = {},
+                onAbrirSobre = {}
+            )
+        }
     }
 }
