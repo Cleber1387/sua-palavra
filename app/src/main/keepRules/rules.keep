@@ -10,3 +10,6 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+# Voz neural (sherpa-onnx): o codigo nativo (JNI) le classes e campos Java pelo nome.
+# A biblioteca nao traz regras proprias; sem isto o R8 pode renomea-los e a narracao quebra so na versao da loja.
+-keep class com.k2fsa.sherpa.onnx.** { *; }

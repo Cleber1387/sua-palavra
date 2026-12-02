@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -24,8 +26,24 @@ android {
         }
     }
 
+    // Assinatura da versao de producao: dados da chave em keystore.properties (fora do Git).
+    // Sem esse arquivo, a versao release e assinada com a chave de depuracao (so para testar no celular).
+    val arquivoChave = rootProject.file("keystore.properties")
+    val chave = Properties().apply { if (arquivoChave.exists()) arquivoChave.inputStream().use { load(it) } }
+    signingConfigs {
+        if (arquivoChave.exists()) {
+            create("loja") {
+                storeFile = rootProject.file(chave.getProperty("storeFile"))
+                storePassword = chave.getProperty("storePassword")
+                keyAlias = chave.getProperty("keyAlias")
+                keyPassword = chave.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = if (arquivoChave.exists()) signingConfigs.getByName("loja") else signingConfigs.getByName("debug")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
