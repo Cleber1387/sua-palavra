@@ -13,7 +13,12 @@ object Routes {
     const val SOBRE = "sobre"
     const val PRIVACIDADE = "privacidade"
     const val CONFIGURACOES = "configuracoes"
+    const val ARG_TRECHO = "trecho"
+    const val CAPITULO_PATTERN = "capitulo/{$ARG_TRECHO}"
 
     fun palavraDoDia(sentimentos: List<Sentimento>): String =
         "palavra_do_dia/${Sentimento.serializar(sentimentos)}"
+
+    /** O id do trecho tem espaco e dois-pontos ("PSA 4:7-8"), por isso vai codificado. */
+    fun capitulo(trechoId: String): String = "capitulo/${android.net.Uri.encode(trechoId)}"
 }

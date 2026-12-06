@@ -14,6 +14,6 @@ Ele usa o seguinte conteúdo e as seguintes bibliotecas de terceiros, cada um co
 | Kotlin e kotlinx.coroutines | Linguagem e concorrência | Apache License 2.0 | https://kotlinlang.org |
 | Ícones Material (seta, informação, volume, editar etc.) | Ícones da interface | Apache License 2.0 | https://fonts.google.com/icons |
 
-Textos originais do app (mensagens, explicações dos versículos, seleção de trechos) e código: © 2026 Cleber Oliveira, sob a GPL-3.0.
+Textos originais do app (mensagens, explicações dos versículos, seleção de trechos), a música de fundo (composta por código em `scripts/gerar_musica_fundo.py`, sem samples de terceiros) e o código: © 2026 Cleber Oliveira, sob a GPL-3.0.
 
 O aplicativo oferece conforto espiritual e reflexão e não substitui acompanhamento médico ou psicológico profissional.

@@ -3,11 +3,14 @@ package com.cleber.palavradodia.data.preferences
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.cleber.palavradodia.domain.Genero
 import com.cleber.palavradodia.domain.Historico
+import com.cleber.palavradodia.domain.Lembrete
 import com.cleber.palavradodia.domain.TamanhoTexto
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
@@ -31,7 +34,12 @@ data class UserPreferences(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val userName: String? = null,
     val userGender: Genero? = null,
-    val tamanhoTexto: TamanhoTexto = TamanhoTexto.PADRAO
+    val tamanhoTexto: TamanhoTexto = TamanhoTexto.PADRAO,
+    val lembrete: Lembrete = Lembrete(),
+    /** Musica suave durante a narracao (desligada por padrao). */
+    val musicaFundo: Boolean = false,
+    /** Tutorial da primeira abertura ja foi visto (ou pulado). */
+    val tutorialVisto: Boolean = false
 )
 
 /**
@@ -46,10 +54,29 @@ class UserPreferencesRepository(private val context: Context) {
         val HISTORICO_TRECHOS = stringPreferencesKey("historico_trechos")
         val HISTORICO_MENSAGENS = stringPreferencesKey("historico_mensagens")
         val TAMANHO_TEXTO = stringPreferencesKey("tamanho_texto")
+        val LEMBRETE_ATIVO = booleanPreferencesKey("lembrete_ativo")
+        val LEMBRETE_MINUTOS = intPreferencesKey("lembrete_minutos")
+        val MUSICA_FUNDO = booleanPreferencesKey("musica_fundo")
+        val TUTORIAL_VISTO = booleanPreferencesKey("tutorial_visto")
     }
 
     suspend fun setTamanhoTexto(tamanho: TamanhoTexto) {
         context.dataStore.edit { prefs -> prefs[Keys.TAMANHO_TEXTO] = tamanho.name }
+    }
+
+    suspend fun setTutorialVisto(visto: Boolean) {
+        context.dataStore.edit { prefs -> prefs[Keys.TUTORIAL_VISTO] = visto }
+    }
+
+    suspend fun setMusicaFundo(ativa: Boolean) {
+        context.dataStore.edit { prefs -> prefs[Keys.MUSICA_FUNDO] = ativa }
+    }
+
+    suspend fun setLembrete(lembrete: Lembrete) {
+        context.dataStore.edit { prefs ->
+            prefs[Keys.LEMBRETE_ATIVO] = lembrete.ativo
+            prefs[Keys.LEMBRETE_MINUTOS] = lembrete.minutosDoDia
+        }
     }
 
     /** Quando cada trecho foi mostrado pela ultima vez (id -> ms). */
@@ -81,7 +108,13 @@ class UserPreferencesRepository(private val context: Context) {
             themeMode = themeMode,
             userName = userName,
             userGender = userGender,
-            tamanhoTexto = TamanhoTexto.porNome(prefs[Keys.TAMANHO_TEXTO])
+            tamanhoTexto = TamanhoTexto.porNome(prefs[Keys.TAMANHO_TEXTO]),
+            lembrete = Lembrete(
+                ativo = prefs[Keys.LEMBRETE_ATIVO] ?: false,
+                minutosDoDia = prefs[Keys.LEMBRETE_MINUTOS] ?: Lembrete.PADRAO_MINUTOS
+            ),
+            musicaFundo = prefs[Keys.MUSICA_FUNDO] ?: false,
+            tutorialVisto = prefs[Keys.TUTORIAL_VISTO] ?: false
         )
     }
 

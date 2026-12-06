@@ -121,7 +121,9 @@ object MensagemPersonalizadaEngine {
         conteudo: ConteudoMensagens,
         trecho: Trecho,
         recentes: Collection<String> = emptyList(),
-        random: Random = Random.Default
+        random: Random = Random.Default,
+        /** Quando informado, evita frases presas a outro momento do dia ("esta noite" de manha etc.). */
+        periodo: PeriodoDoDia? = null
     ): MensagemDoDia {
         val perfil = Perfil.de(contexto.sentimentos)
         val usadas = mutableListOf<String>()
@@ -131,9 +133,12 @@ object MensagemPersonalizadaEngine {
 
         fun sortear(lista: List<String>?, prefixo: String): String {
             if (lista.isNullOrEmpty()) return ""
-            val novos = lista.indices.filter { "$prefixo:$it" !in posicao }
+            // so frases que combinam com a hora (se nenhuma combinar, vale qualquer uma)
+            val candidatos = lista.indices.filter { periodo == null || PeriodoDoDia.combina(lista[it], periodo) }
+                .ifEmpty { lista.indices.toList() }
+            val novos = candidatos.filter { "$prefixo:$it" !in posicao }
             // sem frase nova: usa a que foi usada ha mais tempo
-            val i = if (novos.isNotEmpty()) novos.random(random) else lista.indices.minBy { posicao.getValue("$prefixo:$it") }
+            val i = if (novos.isNotEmpty()) novos.random(random) else candidatos.minBy { posicao.getValue("$prefixo:$it") }
             usadas += "$prefixo:$i"
             return lista[i]
         }

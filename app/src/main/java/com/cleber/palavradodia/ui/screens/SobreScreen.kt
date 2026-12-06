@@ -61,6 +61,7 @@ private fun copiarChavePix(contexto: Context) {
 fun SobreScreen(
     onVoltar: () -> Unit,
     onAbrirPrivacidade: () -> Unit = {},
+    onVerTutorial: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -83,6 +84,7 @@ fun SobreScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                LinkDourado("Ver o tutorial de novo", onClick = onVerTutorial)
             }
 
             GoldenOrnamentDivider(modifier = Modifier.entrada(1))

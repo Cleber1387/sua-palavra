@@ -3,6 +3,8 @@ package com.cleber.palavradodia.data.conteudo
 import com.cleber.palavradodia.domain.Genero
 import com.cleber.palavradodia.domain.MensagemContexto
 import com.cleber.palavradodia.domain.MensagemPersonalizadaEngine
+import com.cleber.palavradodia.domain.PeriodoDoDia
+import com.cleber.palavradodia.domain.ReferenciaTrecho
 import com.cleber.palavradodia.domain.MotorVersiculos
 import com.cleber.palavradodia.domain.Sentimento
 import org.junit.Assert.assertEquals
@@ -85,6 +87,48 @@ class ConteudoAssetsTest {
                 val texto = MensagemPersonalizadaEngine.aplicarMarcadores(exp, ctx)
                 assertFalse(texto, texto.contains('{') || texto.contains('}'))
             }
+        }
+    }
+
+    @Test
+    fun `mensagens reais respeitam o periodo do dia`() {
+        val rnd = Random(77)
+        val proibidas = mapOf(
+            PeriodoDoDia.MANHA to listOf("esta noite", "noite tranquila"),
+            PeriodoDoDia.TARDE to listOf("começou bonito", "começar o dia", "depois do almoço"),
+            PeriodoDoDia.NOITE to listOf("até a noite", "resto do dia", "começou bonito", "começar o dia", "antes de o dia terminar")
+        )
+        for ((periodo, expressoes) in proibidas) {
+            repeat(600) {
+                val sentimentos = Sentimento.entries.shuffled(rnd).take(3)
+                val indices = sentimentos.map { conteudo.sentimentos.indexOf(it.id) }
+                val trecho = MotorVersiculos.escolher(conteudo.trechos, indices, emptyMap(), random = rnd)!!
+                val texto = MensagemPersonalizadaEngine.montarDoDia(
+                    MensagemContexto("Maria", Genero.FEMININO, sentimentos), conteudo.mensagens, trecho,
+                    random = rnd, periodo = periodo
+                ).mensagem.textoCompleto
+                expressoes.forEach { assertFalse("$periodo: $texto", texto.contains(it, ignoreCase = true)) }
+            }
+        }
+    }
+
+    @Test
+    fun `todo trecho abre o capitulo inteiro com os versiculos certos`() {
+        val pasta = File("src/main/assets/biblia")
+        assertEquals("66 livros", 66, pasta.listFiles { f -> f.extension == "json" }!!.size)
+        val livros = mutableMapOf<String, com.cleber.palavradodia.domain.LivroBiblia>()
+        for (trecho in conteudo.trechos) {
+            val ref = ReferenciaTrecho.deId(trecho.id)
+            assertTrue("id sem formato: ${trecho.id}", ref != null)
+            val livro = livros.getOrPut(ref!!.livro) { BibliaRepository.parse(File(pasta, "${ref.livro}.json").readText()) }
+            val capitulo = livro.capitulos.getOrNull(ref.capitulo - 1)
+            assertTrue("capitulo ausente: ${trecho.id}", capitulo != null)
+            assertTrue("versiculos fora do capitulo: ${trecho.id}", ref.inicio >= 1 && ref.fim <= capitulo!!.size)
+            assertTrue("referencia por extenso: ${trecho.referencia}", trecho.referencia.startsWith(livro.nome + " "))
+        }
+        // nada de anotacao que so serve no texto original
+        livros.values.flatMap { it.capitulos.flatten() }.forEach { v ->
+            assertFalse(v, v.contains("(Selá") || v.contains("Selá)"))
         }
     }
 }

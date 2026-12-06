@@ -33,11 +33,17 @@ Git não está no PATH: `$env:LOCALAPPDATA\GitHubDesktop\app-3.7.1\resources\app
 ## Código (pacote `com.cleber.palavradodia`)
 - `domain/` — `Sentimento` (20: 10 bons e 10 que pesam, com flexão de gênero e ordem de marcação), `Genero`, `SaudacaoHelper`,
   `MensagemPersonalizadaEngine` (marcadores abaixo).
-- `data/preferences/UserPreferencesRepository` — DataStore: tema, nome, gênero e histórico (trechos e frases já usados).
+- `data/preferences/UserPreferencesRepository` — DataStore: tema, tamanho do texto, nome, gênero, histórico (trechos e frases já usados), lembrete e música de fundo.
 - `data/conteudo/` — `ConteudoParser` (org.json) e `ConteudoRepository` (lê os assets uma vez).
 - `domain/` também tem `MotorVersiculos`, `Historico`, `Conteudo` (Trecho, Perfil, ConteudoMensagens).
 - `ui/PalavraViewModel` — escolhe trecho + mensagem; "Outro versículo" não repete na mesma tela.
-- `ui/` — `MainViewModel`, `navigation/Routes`, telas `BoasVindas`, `Inicio`, `PalavraDoDia`, `Sobre`; `ui/components` tem a identidade visual (céu, botões, cartões).
+- `ui/` — `MainViewModel`, `navigation/Routes`, telas `BoasVindas`, `Inicio`, `PalavraDoDia`, `Capitulo`, `Configuracoes`, `Sobre`, `Privacidade`; `ui/components` tem a identidade visual (céu, botões, cartões).
+- `domain/PeriodoDoDia` — manhã/tarde/noite (mesmas faixas da saudação); o motor evita frases como "esta noite" de manhã. Expressões novas presas a horário entram em `REGRAS`.
+- `lembrete/` — lembrete diário opcional: `AgendadorLembrete` (AlarmManager inexato, janela de 10 min, sem permissão de alarme exato) e `LembreteReceiver` (mostra o aviso, agenda o próximo e reagenda após reiniciar ou atualizar).
+- `compartilhar/CompartilharPalavra` — desenha a imagem do versículo (Canvas, 1080 px) e abre o compartilhamento via FileProvider (`${applicationId}.arquivos`, só `cache/compartilhar/`). Só o versículo vai na imagem, nunca o nome.
+- `narracao/MusicaFundo` — música opcional sob a narração (`res/raw/musica_fundo.ogg`, composição própria gerada por `scripts\gerar_musica_fundo.py`; precisa de numpy e ffmpeg).
+- Capítulo inteiro: `assets/biblia/<LIVRO>.json` (66 arquivos, gerados por `exportar_para_app.py`), lidos por `data/conteudo/BibliaRepository`; `domain/ReferenciaTrecho` lê o id do trecho ("PSA 4:7-8").
+- `domain/PoliticaPrivacidade` — texto da política; o teste regenera `docs/privacidade.html` se divergir.
 
 ## Marcadores de texto (mensagens e explicações)
 `{nome}`, `{ele_ela}`, `{Ele_Ela}`, `{dele_dela}`, `{nele_nela}`, `{o_a}`, `{O_A}` (início de frase), `{ao_a}`,
@@ -46,5 +52,5 @@ Cuidado: `{seu_sua}`/`{seu|sua}` concorda com o **substantivo**, não com a pess
 
 ## Convenções
 - Textos de interface e comentários em português; tom gentil, sem prometer cura nem diagnosticar.
-- Mínimo API 26; tudo offline; sem permissões de internet.
+- Mínimo API 26; tudo offline; sem permissão de internet. Permissões só de notificação e de reiniciar (para o lembrete).
 - Não publicar `abrir-agy.bat`, `local.properties` nem chaves de assinatura.

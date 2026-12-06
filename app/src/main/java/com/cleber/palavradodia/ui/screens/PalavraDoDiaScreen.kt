@@ -52,6 +52,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import com.cleber.palavradodia.R
+import com.cleber.palavradodia.compartilhar.CompartilharPalavra
 import com.cleber.palavradodia.domain.Genero
 import com.cleber.palavradodia.domain.ParteNarracao
 import com.cleber.palavradodia.domain.Sentimento
@@ -88,6 +89,7 @@ fun PalavraDoDiaScreen(
     onVoltarParaSentimentos: () -> Unit,
     onAbrirSobre: () -> Unit,
     onAbrirConfiguracoes: () -> Unit = {},
+    onLerCapitulo: (String) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val gold = LocalGoldColors.current
@@ -188,6 +190,23 @@ fun PalavraDoDiaScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
             }
+            val contexto = LocalContext.current
+            BotaoContorno(
+                texto = "Compartilhar",
+                onClick = {
+                    if (estado.trechoId != null) CompartilharPalavra.compartilhar(contexto, estado.referencia, estado.texto)
+                },
+                enabled = estado.trechoId != null,
+                icone = painterResource(R.drawable.ic_compartilhar),
+                modifier = Modifier.fillMaxWidth().entrada(4)
+            )
+            BotaoContorno(
+                texto = "Ler o capítulo inteiro",
+                onClick = { estado.trechoId?.let(onLerCapitulo) },
+                enabled = estado.trechoId != null,
+                icone = painterResource(R.drawable.ic_livro),
+                modifier = Modifier.fillMaxWidth().entrada(4)
+            )
             BotaoContorno(
                 texto = if (estado.erro != null) "Tentar de novo" else "Outro versículo",
                 onClick = onOutroVersiculo,

@@ -6,9 +6,12 @@ import androidx.lifecycle.viewModelScope
 import com.cleber.palavradodia.data.preferences.ThemeMode
 import com.cleber.palavradodia.data.preferences.UserPreferencesRepository
 import com.cleber.palavradodia.domain.Genero
+import com.cleber.palavradodia.domain.Lembrete
+import com.cleber.palavradodia.lembrete.AgendadorLembrete
 import com.cleber.palavradodia.domain.TamanhoTexto
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -21,7 +24,10 @@ data class MainUiState(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val userName: String? = null,
     val userGender: Genero? = null,
-    val tamanhoTexto: TamanhoTexto = TamanhoTexto.PADRAO
+    val tamanhoTexto: TamanhoTexto = TamanhoTexto.PADRAO,
+    val lembrete: Lembrete = Lembrete(),
+    val musicaFundo: Boolean = false,
+    val tutorialVisto: Boolean = true
 ) {
     val hasCompletedRegistration: Boolean
         get() = !userName.isNullOrBlank() && userGender != null
@@ -41,7 +47,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 themeMode = prefs.themeMode,
                 userName = prefs.userName,
                 userGender = prefs.userGender,
-                tamanhoTexto = prefs.tamanhoTexto
+                tamanhoTexto = prefs.tamanhoTexto,
+                lembrete = prefs.lembrete,
+                musicaFundo = prefs.musicaFundo,
+                tutorialVisto = prefs.tutorialVisto
             )
         }
         .stateIn(
@@ -49,6 +58,28 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             started = SharingStarted.WhileSubscribed(5_000),
             initialValue = MainUiState(isLoaded = false)
         )
+
+    init {
+        // garante o alarme do lembrete (o Android pode te-lo apagado, por exemplo ao forcar a parada do app)
+        viewModelScope.launch {
+            AgendadorLembrete.aplicar(getApplication(), repository.preferences.first().lembrete)
+        }
+    }
+
+    fun setTutorialVisto(visto: Boolean) {
+        viewModelScope.launch { repository.setTutorialVisto(visto) }
+    }
+
+    fun setMusicaFundo(ativa: Boolean) {
+        viewModelScope.launch { repository.setMusicaFundo(ativa) }
+    }
+
+    fun setLembrete(lembrete: Lembrete) {
+        viewModelScope.launch {
+            repository.setLembrete(lembrete)
+            AgendadorLembrete.aplicar(getApplication(), lembrete)
+        }
+    }
 
     fun toggleTheme(currentlyDark: Boolean) {
         val nextMode = if (currentlyDark) ThemeMode.LIGHT else ThemeMode.DARK

@@ -9,6 +9,10 @@
         </intent>
     </queries>
 
+    <!-- Lembrete diario opcional: mostrar o aviso (Android 13+) e reagendar depois de reiniciar o celular -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <!-- Sem permissao de internet: nada sai do aparelho. allowBackup=false: os dados (nome, genero,
          historico) nao vao para o backup em nuvem do Android, como diz a politica de privacidade. -->
     <application
@@ -30,6 +34,25 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.arquivos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/arquivos_compartilhados" />
+        </provider>
+
+        <receiver
+            android:name=".lembrete.LembreteReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

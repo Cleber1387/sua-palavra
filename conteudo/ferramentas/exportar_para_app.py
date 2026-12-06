@@ -5,6 +5,8 @@ Gera em <app>/src/main/assets/conteudo/:
   trechos.json   -> os trechos de versiculos_pontuados.json JA COM O TEXTO limpo e a referencia por extenso
                     (o app nao precisa carregar a Biblia inteira de 3,8 MB)
   mensagens.json -> copia de saida/mensagens.json
+E em <app>/src/main/assets/biblia/<LIVRO>.json a Biblia inteira, um arquivo por livro
+({"nome", "capitulos": [[versiculo, ...], ...]}), para o botao "Ler o capitulo inteiro".
 
 Limpeza do texto para mostrar e narrar: tira "(Selá)", rotulos do Salmo 119 como "(Álefe):",
 aspas que abrem ou fecham sem par e espacos duplicados. Recortes (campo "r") substituem o texto.
@@ -65,6 +67,28 @@ def limpar(texto: str) -> str:
     return t
 
 
+def limpar_versiculo_do_capitulo(texto: str) -> str:
+    """Como limpar(), mas sem mexer em aspas nem em maiusculas: no capitulo inteiro elas fazem sentido."""
+    t = re.sub(r"\s*\((?:[^()]*,\s*)?Selá\)", "", texto)  # "(Selá)" e "(Higaiom, Selá)"
+    t = re.sub(r"(^|\s)\([^)]{2,12}\):\s*", r"\1", t)
+    t = re.sub(r"\s*\((Para o regente|Ao regente)[^)]*\)\.?", "", t)
+    t = re.sub(r"\s+([.,;:!?])", r"\1", t)
+    return re.sub(r"\s{2,}", " ", t).strip()
+
+
+def exportar_biblia(biblia: dict) -> int:
+    pasta = os.path.join(APP, "src", "main", "assets", "biblia")
+    os.makedirs(pasta, exist_ok=True)
+    total = 0
+    for livro in biblia.values():
+        caps = [[limpar_versiculo_do_capitulo(v) for v in cap] for cap in livro["capitulos"]]
+        caminho = os.path.join(pasta, f"{livro['id']}.json")
+        with open(caminho, "w", encoding="utf-8") as f:
+            json.dump({"nome": livro["nome"], "capitulos": caps}, f, ensure_ascii=False, separators=(",", ":"))
+        total += os.path.getsize(caminho)
+    return total
+
+
 def main():
     biblia = {b["id"]: b for b in json.load(open(os.path.join(RAIZ, "biblia", "biblia_blpt.json"), encoding="utf-8"))["livros"]}
     vp = json.load(open(os.path.join(RAIZ, "saida", "versiculos_pontuados.json"), encoding="utf-8"))
@@ -94,6 +118,9 @@ def main():
                   f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(DESTINO, "mensagens.json"), "w", encoding="utf-8") as f:
         json.dump(mensagens, f, ensure_ascii=False, separators=(",", ":"))
+
+    tamanho_biblia = exportar_biblia(biblia)
+    print(f"Biblia por livro: {len(biblia)} arquivos, {round(tamanho_biblia / 1024)} KB")
 
     restos = [t["id"] for t in trechos if re.search(r"Selá|[{}]|^\(|[“”‘’]\s*$", t["texto"]) and
               t["texto"].count("“") != t["texto"].count("”")]

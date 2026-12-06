@@ -1,6 +1,33 @@
 package com.cleber.palavradodia.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.rememberTimePickerState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.core.content.ContextCompat
+import com.cleber.palavradodia.domain.Lembrete
+import com.cleber.palavradodia.ui.components.LinkDourado
+import com.cleber.palavradodia.ui.theme.LocalGoldColors
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -43,6 +70,10 @@ fun ConfiguracoesScreen(
     onTamanhoTexto: (TamanhoTexto) -> Unit,
     onTema: (ThemeMode) -> Unit,
     onVoltar: () -> Unit,
+    lembrete: Lembrete = Lembrete(),
+    onLembrete: (Lembrete) -> Unit = {},
+    musicaFundo: Boolean = false,
+    onMusicaFundo: (Boolean) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -124,7 +155,97 @@ fun ConfiguracoesScreen(
                     }
                 }
             }
+
+            CartaoVidro(modifier = Modifier.entrada(3)) {
+                LinhaComInterruptor(
+                    titulo = "Música de fundo",
+                    descricao = "Uma melodia suave, bem baixinha, enquanto a palavra é lida em voz alta.",
+                    ligado = musicaFundo,
+                    onMudar = onMusicaFundo
+                )
+            }
+
+            CartaoLembrete(lembrete = lembrete, onLembrete = onLembrete, modifier = Modifier.entrada(4))
         }
+    }
+}
+
+/** Titulo e descricao a esquerda, interruptor dourado a direita. */
+@Composable
+private fun LinhaComInterruptor(titulo: String, descricao: String, ligado: Boolean, onMudar: (Boolean) -> Unit) {
+    val gold = LocalGoldColors.current
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(modifier = Modifier.weight(1f)) {
+            TextoDourado(titulo, MaterialTheme.typography.titleLarge)
+            Text(descricao, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Spacer(Modifier.width(12.dp))
+        Switch(
+            checked = ligado,
+            onCheckedChange = onMudar,
+            colors = SwitchDefaults.colors(checkedTrackColor = gold.accent),
+            modifier = Modifier.semantics { contentDescription = titulo }
+        )
+    }
+}
+
+/** Lembrete diario: liga/desliga e escolhe o horario. No Android 13+ pede a permissao de notificacao. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CartaoLembrete(lembrete: Lembrete, onLembrete: (Lembrete) -> Unit, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    var negado by remember { mutableStateOf(false) }
+    var escolhendoHorario by remember { mutableStateOf(false) }
+
+    val pedirPermissao = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { concedida ->
+        negado = !concedida
+        if (concedida) onLembrete(lembrete.copy(ativo = true))
+    }
+
+    fun ligar() {
+        val precisaPedir = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        if (precisaPedir) pedirPermissao.launch(Manifest.permission.POST_NOTIFICATIONS)
+        else onLembrete(lembrete.copy(ativo = true))
+    }
+
+    CartaoVidro(modifier = modifier) {
+        LinhaComInterruptor(
+            titulo = "Lembrete diário",
+            descricao = "Um aviso por dia para receber a sua palavra.",
+            ligado = lembrete.ativo,
+            onMudar = { if (it) ligar() else onLembrete(lembrete.copy(ativo = false)) }
+        )
+        if (lembrete.ativo) {
+            LinkDourado("Horário: ${lembrete.horarioFormatado} (toque para mudar)", onClick = { escolhendoHorario = true })
+        }
+        if (negado) {
+            Text(
+                "Sem a permissão de notificações o lembrete não aparece. Você pode liberar nas configurações do celular.",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.error
+            )
+        }
+    }
+
+    if (escolhendoHorario) {
+        val estado = rememberTimePickerState(
+            initialHour = lembrete.minutosDoDia / 60,
+            initialMinute = lembrete.minutosDoDia % 60,
+            is24Hour = true
+        )
+        AlertDialog(
+            onDismissRequest = { escolhendoHorario = false },
+            title = { Text("Horário do lembrete") },
+            text = { TimePicker(state = estado) },
+            confirmButton = {
+                TextButton(onClick = {
+                    onLembrete(lembrete.copy(minutosDoDia = Lembrete.minutos(estado.hour, estado.minute)))
+                    escolhendoHorario = false
+                }) { Text("Salvar") }
+            },
+            dismissButton = { TextButton(onClick = { escolhendoHorario = false }) { Text("Cancelar") } }
+        )
     }
 }
 

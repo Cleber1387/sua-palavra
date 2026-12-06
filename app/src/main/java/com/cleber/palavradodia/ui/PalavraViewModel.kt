@@ -9,15 +9,19 @@ import com.cleber.palavradodia.data.preferences.UserPreferencesRepository
 import com.cleber.palavradodia.domain.Genero
 import com.cleber.palavradodia.domain.MensagemContexto
 import com.cleber.palavradodia.domain.MensagemPersonalizadaEngine
+import com.cleber.palavradodia.domain.PeriodoDoDia
 import com.cleber.palavradodia.domain.MotorVersiculos
 import com.cleber.palavradodia.domain.RoteiroNarracao
 import com.cleber.palavradodia.domain.Sentimento
 import com.cleber.palavradodia.narracao.ControleNarracao
 import com.cleber.palavradodia.narracao.EstadoNarracao
+import com.cleber.palavradodia.narracao.MusicaFundo
 import com.cleber.palavradodia.ui.navigation.Routes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -58,6 +62,14 @@ class PalavraViewModel(
     init {
         sortear()
         ControleNarracao.preaquecer(application, viewModelScope)
+        // musica de fundo opcional (Configuracoes): toca enquanto a voz prepara e fala
+        viewModelScope.launch {
+            combine(narracao, preferencias.preferences) { estado, prefs ->
+                prefs.musicaFundo && (estado is EstadoNarracao.Falando || estado is EstadoNarracao.Preparando)
+            }.distinctUntilChanged().collect { tocar ->
+                if (tocar) MusicaFundo.tocar(getApplication()) else MusicaFundo.parar()
+            }
+        }
     }
 
     fun outroVersiculo() {
@@ -83,6 +95,7 @@ class PalavraViewModel(
 
     override fun onCleared() {
         ControleNarracao.parar()
+        MusicaFundo.parar()
         super.onCleared()
     }
 
@@ -107,7 +120,8 @@ class PalavraViewModel(
                     contexto = MensagemContexto(perfil.userName, perfil.userGender ?: Genero.MASCULINO, sentimentos),
                     conteudo = conteudo.mensagens,
                     trecho = trecho,
-                    recentes = preferencias.mensagensRecentes()
+                    recentes = preferencias.mensagensRecentes(),
+                    periodo = PeriodoDoDia.de()
                 )
 
                 vistosNaSessao += trecho.id

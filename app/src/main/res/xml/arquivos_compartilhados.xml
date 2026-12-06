@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- So a imagem gerada para compartilhar fica visivel a outros apps, e apenas quando o usuario compartilha. -->
+<paths>
+    <cache-path name="compartilhar" path="compartilhar/" />
+</paths>

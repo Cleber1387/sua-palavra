@@ -243,7 +243,7 @@ LISTA_OURO = [
     ("PSA", 139, 17, 18, {"triste": 2, "feliz": 2, "preocupado": 2, "ansioso": 2}, "presenca_cuidado",
      "Os pensamentos de Deus a respeito {do_da} {nome} são preciosos e incontáveis — sinal de um amor que nunca se distrai."),
     ("PSA", 143, 8, 8, {"ansioso": 3, "preocupado": 3, "triste": 2}, "sabedoria_direcao",
-     "Uma oração para começar o dia confiando em Deus e pedindo clareza para saber por qual caminho seguir."),
+     "Uma oração para entregar o dia a Deus com confiança, pedindo clareza para saber por qual caminho seguir."),
     ("PSA", 145, 8, 9, {"com_raiva": 3, "chateado": 3, "triste": 2, "feliz": 1}, "mansidao_perdao",
      "Deus é cheio de compaixão e tardio para se irar; Sua bondade alcança a todos, convidando {o_a} {nome} à mesma brandura."),
     ("PSA", 145, 14, 14, {"magoado": 2, "triste": 3, "doente": 3, "chateado": 2, "medo": 2}, "cura_alivio",

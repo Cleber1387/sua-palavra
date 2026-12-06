@@ -6,7 +6,7 @@ package com.cleber.palavradodia.domain
  * ao mudar aqui, mude la tambem (o teste PoliticaPrivacidadeTest confere que as duas batem).
  */
 object PoliticaPrivacidade {
-    const val ATUALIZADA_EM = "2 de dezembro de 2026"
+    const val ATUALIZADA_EM = "6 de dezembro de 2026"
 
     /**
      * E-mail de contato do desenvolvedor para privacidade (informado pelo Cleber em 02/12/2026).
@@ -29,7 +29,7 @@ object PoliticaPrivacidade {
         Secao(
             "Informações que o app usa",
             "Para personalizar as mensagens, o app guarda no seu aparelho: o nome e o gênero que você informa, " +
-                "a preferência de tema (claro ou escuro) e o histórico dos versículos e frases já mostrados, para não " +
+                "as preferências de tema, tamanho do texto e música de fundo, o horário do lembrete diário (se você o ativar) e o histórico dos versículos e frases já mostrados, para não " +
                 "repeti-los. Os sentimentos que você escolhe são usados só para montar a palavra do momento. " +
                 "Tudo fica no armazenamento interno do aparelho, acessível apenas pelo próprio app."
         ),
@@ -49,6 +49,17 @@ object PoliticaPrivacidade {
             "Ligação para o CVV",
             "O botão \"Ligar para o 188\" apenas abre o discador do seu telefone com o número preenchido. O app não faz " +
                 "a ligação, não tem acesso a ela e não registra se você ligou."
+        ),
+        Secao(
+            "Lembrete diário",
+            "Se você ativar o lembrete nas Configurações, o app pede permissão para mostrar notificações e agenda " +
+                "um aviso por dia, no horário escolhido, pelo próprio Android. Nada é enviado para fora do aparelho. " +
+                "Você pode desligar o lembrete a qualquer momento nas Configurações do app ou nas do Android."
+        ),
+        Secao(
+            "Compartilhar",
+            "O botão \"Compartilhar\" cria uma imagem só com o versículo (sem o seu nome nem a mensagem personalizada) " +
+                "e abre o compartilhamento do Android. Você escolhe se e com quem compartilhar; o app não envia nada sozinho."
         ),
         Secao(
             "Backup e exclusão dos dados",
