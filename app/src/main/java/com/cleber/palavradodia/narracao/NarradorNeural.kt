@@ -4,6 +4,7 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import android.media.PlaybackParams
 import com.cleber.palavradodia.domain.SegmentoFala
 import com.k2fsa.sherpa.onnx.OfflineTts
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig
@@ -42,7 +43,9 @@ class NarradorNeural(private val context: Context) : Narrador {
                         model = "voz/voz.onnx",
                         tokens = "voz/tokens.txt",
                         dataDir = pastaEspeak.absolutePath,
-                        lengthScale = ESCALA_DURACAO
+                        lengthScale = ESCALA_DURACAO,
+                        noiseScale = VARIACAO_MELODIA,
+                        noiseScaleW = VARIACAO_RITMO
                     ),
                     numThreads = 2,
                     provider = "cpu"
@@ -129,6 +132,12 @@ class NarradorNeural(private val context: Context) : Narrador {
             .setBufferSizeInBytes(maxOf(minimo, taxa * 4 / 2)) // ~0,5 s de folga
             .setTransferMode(AudioTrack.MODE_STREAM)
             .build()
+            .also { faixa ->
+                // voz um pouco mais grave sem mudar a velocidade; se o aparelho recusar, fica o tom original
+                runCatching { faixa.playbackParams = PlaybackParams().setPitch(TOM).setSpeed(1f) }
+                    .onFailure { android.util.Log.w("Narracao", "tom nao aplicado: $it") }
+                    .onSuccess { android.util.Log.d("Narracao", "tom aplicado: ${faixa.playbackParams.pitch}") }
+            }
     }
 
     /**
@@ -159,5 +168,13 @@ class NarradorNeural(private val context: Context) : Narrador {
     companion object {
         /** > 1 deixa a fala um pouco mais lenta e calma (1.0 = ritmo original da voz). */
         const val ESCALA_DURACAO = 1.1f
+
+        // Opcao "5" aprovada de ouvido pelo Cleber em 06/12/2026: entonacao calma e 5% mais grave.
+        /** Quanto a melodia da fala varia (padrao da voz 0.667; menor = mais calma e estavel). */
+        const val VARIACAO_MELODIA = 0.5f
+        /** Quanto o ritmo das silabas varia (padrao da voz 0.8). */
+        const val VARIACAO_RITMO = 0.6f
+        /** Tom da voz (1.0 = original; 0.95 = 5% mais grave), aplicado no AudioTrack. */
+        const val TOM = 0.95f
     }
 }

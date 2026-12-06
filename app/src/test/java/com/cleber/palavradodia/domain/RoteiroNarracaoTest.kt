@@ -27,9 +27,12 @@ class RoteiroNarracaoTest {
         val longa = "Pois o Senhor não rejeitará para sempre; ainda que cause aflição, ele se compadecerá " +
             "segundo a grandeza de suas leais bondades e de toda a sua fidelidade."
         val partes = RoteiroNarracao.frases(longa + " Curta.")
-        assertEquals(3, partes.size)
+        // "...para sempre;" | "ainda que cause aflição," | "ele se compadecerá..." | "Curta."
+        assertEquals(4, partes.size)
         assertEquals(RoteiroNarracao.PAUSA_ORACAO, partes[0].second)
-        assertEquals("Curta.", partes[2].first)
+        assertEquals("ainda que cause aflição," to RoteiroNarracao.PAUSA_VIRGULA, partes[1])
+        assertEquals(RoteiroNarracao.PAUSA_FRASE, partes[2].second)
+        assertEquals("Curta.", partes[3].first)
     }
 
     @Test
@@ -42,7 +45,11 @@ class RoteiroNarracaoTest {
         assertEquals(ParteNarracao.REFERENCIA, roteiro.first().parte)
         val fimVersiculo = roteiro.last { it.parte == ParteNarracao.VERSICULO }
         assertEquals(RoteiroNarracao.PAUSA_FIM_VERSICULO, fimVersiculo.pausaDepoisMs)
-        assertTrue(roteiro.any { it.texto == "O Senhor é meu pastor, nada me faltará." })
+        // a virgula vira um respiro curto
+        assertEquals(RoteiroNarracao.PAUSA_VIRGULA, roteiro.first { it.texto == "O Senhor é meu pastor," }.pausaDepoisMs)
+        assertTrue(roteiro.any { it.texto == "nada me faltará." })
+        // a referencia por extenso fica inteira
+        assertEquals("Salmos, capítulo 23, versículo 1.", roteiro.first().texto)
         assertEquals(0, roteiro.last().pausaDepoisMs)
         assertEquals(RoteiroNarracao.PAUSA_PARAGRAFO, roteiro.first { it.texto == "Respire fundo." }.pausaDepoisMs)
     }

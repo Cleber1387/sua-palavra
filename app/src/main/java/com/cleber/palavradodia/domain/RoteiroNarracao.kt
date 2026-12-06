@@ -13,11 +13,14 @@ data class SegmentoFala(val texto: String, val pausaDepoisMs: Int, val parte: Pa
  * - frases curtas, com pausas diferentes entre frases, entre o versiculo e a mensagem e entre paragrafos.
  */
 object RoteiroNarracao {
-    const val PAUSA_REFERENCIA = 650
-    const val PAUSA_FRASE = 320
-    const val PAUSA_ORACAO = 200
-    const val PAUSA_FIM_VERSICULO = 1000
-    const val PAUSA_PARAGRAFO = 550
+    // pausas "5B leve", escolhidas de ouvido pelo Cleber em 06/12/2026 (+150 ms entre falas)
+    const val PAUSA_REFERENCIA = 800
+    const val PAUSA_FRASE = 470
+    const val PAUSA_ORACAO = 350
+    const val PAUSA_FIM_VERSICULO = 1150
+    const val PAUSA_PARAGRAFO = 700
+    /** Respiro curto nas virgulas: a frase e cortada ali e a voz faz a subida de "continua". */
+    const val PAUSA_VIRGULA = 120
     private const val FRASE_LONGA = 140
 
     // livros numerados: cartas sao femininas ("Primeira carta de Pedro"), livros historicos masculinos
@@ -77,19 +80,21 @@ object RoteiroNarracao {
 
     /**
      * Divide em frases (. ! ?). Frases muito longas sao quebradas em ";" ou ":" com pausa menor,
-     * o que tambem deixa a voz neural comecar a falar mais rapido.
+     * o que tambem deixa a voz neural comecar a falar mais rapido. Depois, corta nas virgulas
+     * com [PAUSA_VIRGULA].
      */
     fun frases(texto: String): List<Pair<String, Int>> {
         if (texto.isBlank()) return emptyList()
         val resultado = mutableListOf<Pair<String, Int>>()
         for (frase in texto.split(Regex("""(?<=[.!?])\s+"""))) {
-            if (frase.length <= FRASE_LONGA) {
-                resultado += frase to PAUSA_FRASE
-                continue
-            }
-            val partes = frase.split(Regex("""(?<=[;:])\s+"""))
+            val partes = if (frase.length <= FRASE_LONGA) listOf(frase) else frase.split(Regex("""(?<=[;:])\s+"""))
             partes.forEachIndexed { i, parte ->
-                resultado += parte to if (i == partes.lastIndex) PAUSA_FRASE else PAUSA_ORACAO
+                val pausaFinal = if (i == partes.lastIndex) PAUSA_FRASE else PAUSA_ORACAO
+                // cada pedaco ainda e dividido nas virgulas, com um respiro curto
+                val pedacos = parte.split(Regex("""(?<=,)\s+"""))
+                pedacos.forEachIndexed { j, pedaco ->
+                    resultado += pedaco to if (j == pedacos.lastIndex) pausaFinal else PAUSA_VIRGULA
+                }
             }
         }
         return resultado.filter { it.first.isNotBlank() }

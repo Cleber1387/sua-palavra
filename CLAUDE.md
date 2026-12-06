@@ -21,6 +21,7 @@ Fluxo de conteúdo (rodar em `conteudo\ferramentas` com `python -X utf8`; ver `c
 
 ## Narração (voz)
 Depois de clonar, rode `powershell -ExecutionPolicy Bypass -File scripts\preparar-narracao.ps1 [-Voz faber-medium]`: baixa o AAR do sherpa-onnx 1.13.8 para `app\libs` e a voz para `app\src\main\assets\voz` (os dois ficam fora do Git). Não atualize para o sherpa-onnx 2.x: a 2.0 removeu o espeak-ng que as vozes Piper usam. Código em `narracao/` (`ControleNarracao`, `NarradorNeural`, `NarradorAndroid`) e `domain/RoteiroNarracao`.
+Ajustes aprovados de ouvido (06/12/2026): entonação calma (`noiseScale` 0.5, `noiseScaleW` 0.6), tom 5% mais grave (`PlaybackParams.setPitch(0.95)`, sem mudar a velocidade) e pausas "5B leve" (+150 ms entre falas, 120 ms nas vírgulas) em `RoteiroNarracao`. A velocidade (`ESCALA_DURACAO` 1.1) não deve mudar.
 
 ## Comandos (PowerShell)
 O Java do sistema é o 8; use o JDK do Android Studio:
@@ -49,6 +50,7 @@ Git não está no PATH: `$env:LOCALAPPDATA\GitHubDesktop\app-3.7.1\resources\app
 `{nome}`, `{ele_ela}`, `{Ele_Ela}`, `{dele_dela}`, `{nele_nela}`, `{o_a}`, `{O_A}` (início de frase), `{ao_a}`,
 `{do_da}`, `{no_na}`, `{pelo_pela}`, `{um_uma}`, `{seu_sua}`, `{sent1}`..`{sent3}`, `{sentimentos}` e pares livres `{masc|fem}`.
 Cuidado: `{seu_sua}`/`{seu|sua}` concorda com o **substantivo**, não com a pessoa ("o seu dia" sempre).
+Os textos falam **com** o leitor, na segunda pessoa ("convida você", "o seu coração"), nunca dele na terceira ("convida o Cleber", "o coração da Maria", "quando ele caminha"): o nome só aparece chamando a pessoa ("Maria, ..."). A conversão de 06/12/2026 foi feita por `ferramentas/falar_com_leitor.py`.
 
 ## Convenções
 - Textos de interface e comentários em português; tom gentil, sem prometer cura nem diagnosticar.
