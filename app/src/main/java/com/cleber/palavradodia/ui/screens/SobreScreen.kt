@@ -80,7 +80,7 @@ fun SobreScreen(
             Column(modifier = Modifier.entrada(0)) {
                 TextoDourado("Sua Palavra", MaterialTheme.typography.headlineMedium)
                 Text(
-                    text = "Versão 1.0.1 • Funciona 100% offline no seu aparelho.",
+                    text = "Versão 1.0.2 • Funciona 100% offline no seu aparelho.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
