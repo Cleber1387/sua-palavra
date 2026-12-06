@@ -1,7 +1,8 @@
 package com.cleber.palavradodia.domain
 
 /**
- * Os 12 sentimentos disponiveis na tela inicial, com flexao de genero.
+ * Os 20 sentimentos disponiveis na tela inicial, com flexao de genero
+ * (10 bons primeiro, depois os 10 que pesam; a ordem e a da grade na tela).
  */
 enum class Sentimento(
     val id: String,
@@ -20,6 +21,22 @@ enum class Sentimento(
         ehPositivo = true
     ),
     COM_SAUDE(id = "com_saude", rotuloMasculino = "Com saúde", ehPositivo = true),
+    GRATO(id = "grato", rotuloMasculino = "Grato", rotuloFeminino = "Grata", ehPositivo = true),
+    EM_PAZ(id = "em_paz", rotuloMasculino = "Em paz", ehPositivo = true),
+    ESPERANCOSO(
+        id = "esperancoso",
+        rotuloMasculino = "Esperançoso",
+        rotuloFeminino = "Esperançosa",
+        ehPositivo = true
+    ),
+    CONFIANTE(id = "confiante", rotuloMasculino = "Confiante", ehPositivo = true),
+    AMADO(id = "amado", rotuloMasculino = "Amado", rotuloFeminino = "Amada", ehPositivo = true),
+    VITORIOSO(
+        id = "vitorioso",
+        rotuloMasculino = "Vitorioso",
+        rotuloFeminino = "Vitoriosa",
+        ehPositivo = true
+    ),
     TRISTE(id = "triste", rotuloMasculino = "Triste", ehPositivo = false),
     CHATEADO(
         id = "chateado",
@@ -53,7 +70,9 @@ enum class Sentimento(
         rotuloFeminino = "Preocupada",
         ehPositivo = false
     ),
-    DOENTE(id = "doente", rotuloMasculino = "Doente", ehPositivo = false);
+    DOENTE(id = "doente", rotuloMasculino = "Doente", ehPositivo = false),
+    CANSADO(id = "cansado", rotuloMasculino = "Cansado", rotuloFeminino = "Cansada", ehPositivo = false),
+    COM_SAUDADE(id = "com_saudade", rotuloMasculino = "Com saudade", ehPositivo = false);
 
     fun rotulo(genero: Genero? = null): String =
         if (genero == Genero.FEMININO) rotuloFeminino else rotuloMasculino

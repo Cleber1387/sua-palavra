@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Lista ouro de trechos biblicos curados manualmente para os 12 sentimentos.
+"""Lista ouro de trechos biblicos curados manualmente para os 20 sentimentos.
 
 Cada entrada possui:
   (livro, cap, v_ini, v_fim, notas, tema, explicacao)
 
 Sentimentos validos:
-  alegre, feliz, animado, com_saude,
-  triste, chateado, magoado, com_raiva, ansioso, medo, preocupado, doente
+  alegre, feliz, animado, com_saude, grato, em_paz, esperancoso, confiante, amado, vitorioso,
+  triste, chateado, magoado, com_raiva, ansioso, medo, preocupado, doente, cansado, com_saudade
 
 Temas validos:
   paz_descanso, forca_coragem, refugio_protecao, cura_alivio,
@@ -27,6 +27,15 @@ SENTIMENTOS = (
     "medo",
     "preocupado",
     "doente",
+    # incluidos em 06/12/2026 (notas dos trechos antigos em notas_novos_sentimentos.py)
+    "grato",
+    "em_paz",
+    "esperancoso",
+    "confiante",
+    "amado",
+    "vitorioso",
+    "cansado",
+    "com_saudade",
 )
 
 TEMAS = (
@@ -64,7 +73,7 @@ LISTA_OURO = [
     ("PSA", 13, 5, 6, {"triste": 3, "animado": 2, "preocupado": 2}, "esperanca_promessa",
      "Mesmo depois de um desabafo difícil, o coração do salmista se volta para a confiança: {o_a} {nome} também pode descansar na bondade constante de Deus."),
     ("PSA", 16, 8, 9, {"medo": 3, "alegre": 3, "feliz": 2, "ansioso": 2, "com_saude": 2}, "presenca_cuidado",
-     "Ter Deus diante dos olhos traz firmeza ao coração: quando {ele_ela} se lembra dessa presença fiel, até o corpo e a mente repousam seguros."),
+     "Ter Deus diante dos olhos traz firmeza ao coração: quando {o_a} {nome} se lembra dessa presença fiel, até o corpo e a mente repousam seguros."),
     ("PSA", 16, 11, 11, {"alegre": 3, "feliz": 3, "animado": 3, "com_saude": 2}, "alegria_gratidao",
      "Esse versículo lembra que Deus mostra o caminho da vida e que estar perto dEle enche o coração {do_da} {nome} de alegria verdadeira."),
     ("PSA", 18, 1, 2, {"medo": 3, "doente": 2, "preocupado": 2, "animado": 1}, "refugio_protecao",
@@ -142,7 +151,7 @@ LISTA_OURO = [
     ("PSA", 51, 10, 12, {"chateado": 3, "triste": 3, "com_raiva": 2, "alegre": 2}, "mansidao_perdao",
      "O pedido por um coração renovado e pela alegria restaurada mostra que Deus sabe recomeçar por dentro a história {do_da} {nome}."),
     ("PSA", 55, 22, 22, {"magoado": 2, "preocupado": 3, "ansioso": 3, "triste": 2, "doente": 2}, "confianca_provisao",
-     "{O_A} {nome} não precisa carregar esse peso {sozinho|sozinha}: entregar a preocupação a Deus permite que Ele sustente {ele_ela}."),
+     "{O_A} {nome} não precisa carregar esse peso {sozinho|sozinha}: entregar a preocupação a Deus permite que Ele {o_a} sustente."),
     ("PSA", 56, 3, 4, {"medo": 3, "ansioso": 3, "preocupado": 2}, "forca_coragem",
      "O salmo é realista: reconhece que o medo aparece, mas mostra que exatamente nessa hora {o_a} {nome} pode escolher confiar em Deus."),
     ("PSA", 57, 1, 1, {"medo": 3, "preocupado": 2, "triste": 2}, "refugio_protecao",
@@ -162,7 +171,7 @@ LISTA_OURO = [
     ("PSA", 68, 19, 19, {"preocupado": 3, "com_saude": 2, "triste": 2, "feliz": 2}, "confianca_provisao",
      "Todos os dias Deus carrega conosco o peso da jornada: é um lembrete de sustento diário para {o_a} {nome}."),
     ("PSA", 71, 5, 5, {"preocupado": 2, "animado": 2, "medo": 2, "com_saude": 2}, "esperanca_promessa",
-     "Desde sempre Deus tem sido esperança e confiança: {ele_ela} pode olhar para frente sabendo que esse cuidado continua."),
+     "Desde sempre Deus tem sido esperança e confiança: {o_a} {nome} pode olhar para a frente sabendo que esse cuidado continua."),
     ("PSA", 73, 26, 26, {"doente": 3, "triste": 3, "medo": 2, "ansioso": 2}, "forca_coragem",
      "Mesmo quando o corpo e o emocional parecem cansados, Deus continua sendo a força firme do coração {do_da} {nome}."),
     ("PSA", 84, 5, 5, {"feliz": 3, "animado": 3, "com_saude": 2}, "forca_coragem",
@@ -194,7 +203,7 @@ LISTA_OURO = [
     ("PSA", 103, 8, 8, {"com_raiva": 3, "chateado": 3, "triste": 2}, "mansidao_perdao",
      "Deus é compassivo, paciente e rico em amor: olhar para a paciência dEle ajuda a acalmar a irritação e a mágoa no coração {do_da} {nome}."),
     ("PSA", 103, 13, 14, {"magoado": 2, "triste": 3, "doente": 3, "chateado": 2, "preocupado": 2}, "presenca_cuidado",
-     "Deus entende os limites humanos com ternura de Pai: Ele conhece a fragilidade {do_da} {nome} e trata {ele_ela} com compaixão."),
+     "Deus entende os limites humanos com ternura de Pai: Ele conhece a fragilidade {do_da} {nome} e {o_a} trata com compaixão."),
     ("PSA", 107, 1, 1, {"alegre": 3, "feliz": 3, "com_saude": 3, "animado": 2}, "alegria_gratidao",
      "Um convite simples e profundo à gratidão: a bondade e a misericórdia de Deus permanecem para sempre."),
     ("PSA", 107, 19, 20, {"doente": 3, "medo": 2, "ansioso": 2, "preocupado": 2}, "cura_alivio",
@@ -304,9 +313,9 @@ LISTA_OURO = [
     ("ISA", 40, 11, 11, {"magoado": 2, "doente": 3, "triste": 3, "preocupado": 2, "medo": 2}, "presenca_cuidado",
      "Deus recolhe nos braços e conduz com delicadeza quem precisa de cuidado extra — imagem de ternura para {o_a} {nome}."),
     ("ISA", 40, 29, 31, {"doente": 3, "animado": 3, "triste": 2, "com_saude": 2, "preocupado": 2}, "forca_coragem",
-     "Deus dá força {ao_a} {cansado|cansada} e renova o vigor de quem espera nEle, permitindo voar e caminhar sem desfalecer."),
+     "Deus dá força a quem está {cansado|cansada} e renova o vigor de quem espera nEle: {o_a} {nome} pode voltar a caminhar sem desfalecer."),
     ("ISA", 41, 10, 10, {"medo": 3, "ansioso": 3, "preocupado": 3, "doente": 3, "triste": 2}, "forca_coragem",
-     "Um abraço direto de Deus: não tema e não se assuste, porque Ele está com {o_a} {nome}, fortalece, ajuda e sustenta {ele_ela}."),
+     "Um abraço direto de Deus: não tema e não se assuste, porque Ele está com {o_a} {nome} e {o_a} fortalece, ajuda e sustenta."),
     ("ISA", 41, 13, 13, {"medo": 3, "ansioso": 3, "triste": 2, "doente": 2}, "presenca_cuidado",
      "Deus segura {o_a} {nome} pela mão direita e repete com calma: não tenha medo, Eu ajudo você."),
     ("ISA", 43, 1, 2, {"medo": 3, "preocupado": 3, "doente": 2, "triste": 2}, "refugio_protecao",
@@ -328,7 +337,7 @@ LISTA_OURO = [
     ("ISA", 58, 8, 8, {"doente": 3, "com_saude": 2, "animado": 2}, "cura_alivio",
      "Este trecho promete que a luz romperá como a aurora e a restauração brotará depressa na caminhada {do_da} {nome}."),
     ("ISA", 58, 11, 11, {"doente": 2, "com_saude": 3, "animado": 3, "preocupado": 2}, "confianca_provisao",
-     "Deus promete guiar continuamente {o_a} {nome}, fortalecer o corpo e torná-{o_a} como um jardim bem regado."),
+     "Deus promete guiar continuamente {o_a} {nome}, fortalecer o corpo e torná-{lo|la} como um jardim bem regado."),
     ("ISA", 61, 1, 3, {"magoado": 3, "triste": 3, "chateado": 3, "doente": 2, "alegre": 2}, "cura_alivio",
      "A palavra de hoje fala da missão consoladora de Cristo: curar os quebrantados e trocar o luto e o peso por óleo de alegria na vida {do_da} {nome}."),
     ("ISA", 66, 13, 13, {"magoado": 3, "triste": 3, "chateado": 3, "doente": 3, "medo": 2}, "presenca_cuidado",
@@ -342,7 +351,7 @@ LISTA_OURO = [
     ("JER", 30, 17, 17, {"magoado": 2, "doente": 3, "triste": 2, "chateado": 2}, "cura_alivio",
      "Promessa de cuidado sobre feridas antigas e dores presentes, renovando a esperança de restauração no coração {do_da} {nome}."),
     ("JER", 31, 3, 3, {"magoado": 3, "triste": 3, "chateado": 2, "feliz": 2, "alegre": 2}, "presenca_cuidado",
-     "Deus declara que ama {o_a} {nome} com amor eterno e atrai {ele_ela} com misericórdia constante."),
+     "Deus declara que ama {o_a} {nome} com amor eterno e {o_a} atrai com misericórdia constante."),
     ("JER", 31, 13, 13, {"triste": 3, "alegre": 2, "chateado": 2}, "esperanca_promessa",
      "Deus sabe transformar lamento em consolo e devolver a alegria depois da tristeza."),
     ("JER", 31, 25, 25, {"doente": 3, "triste": 3, "ansioso": 2, "preocupado": 2}, "cura_alivio",
@@ -368,7 +377,7 @@ LISTA_OURO = [
     ("HAB", 3, 19, 19, {"animado": 3, "com_saude": 3, "doente": 2, "medo": 2}, "forca_coragem",
      "Deus dá pés firmes nos lugares difíceis e fortalece {o_a} {nome} para caminhar com segurança."),
     ("ZEP", 3, 17, 17, {"alegre": 3, "feliz": 3, "medo": 3, "triste": 2, "ansioso": 2}, "presenca_cuidado",
-     "Deus está bem perto, é poderoso para salvar e se alegra profundamente com {o_a} {nome}, acalmando {ele_ela} com Seu amor."),
+     "Deus está bem perto, é poderoso para salvar e se alegra profundamente com {o_a} {nome}, e {o_a} acalma com o Seu amor."),
 
     # ==================== EVANGELHOS ====================
     ("MAT", 5, 4, 4, {"magoado": 3, "triste": 3, "chateado": 3, "doente": 2}, "cura_alivio",
@@ -414,7 +423,7 @@ LISTA_OURO = [
     ("LUK", 10, 19, 20, {"alegre": 3, "feliz": 3, "medo": 2}, "alegria_gratidao",
      "Jesus lembra onde está a maior alegria: saber que pertencemos a Deus e temos nosso nome guardado no céu."),
     ("LUK", 12, 6, 7, {"medo": 3, "ansioso": 3, "preocupado": 3, "doente": 2}, "presenca_cuidado",
-     "Deus conhece até os mínimos detalhes da vida {do_da} {nome}: você tem muito valor para Ele, não precisa temer."),
+     "Deus conhece até os mínimos detalhes da vida {do_da} {nome}: {ele_ela} tem muito valor para Ele e não precisa temer."),
     ("LUK", 12, 22, 24, {"ansioso": 3, "preocupado": 3}, "confianca_provisao",
      "Jesus convida a olhar para o cuidado diário de Deus na natureza e a descansar a mente quanto ao sustento."),
     ("LUK", 12, 32, 32, {"medo": 3, "ansioso": 2, "preocupado": 2, "feliz": 2}, "presenca_cuidado",
@@ -460,7 +469,7 @@ LISTA_OURO = [
     ("ROM", 8, 31, 32, {"medo": 3, "animado": 3, "preocupado": 3}, "forca_coragem",
      "Se Deus já entregou o próprio Filho por amor, Ele certamente não abandonará {o_a} {nome} nas necessidades do caminho."),
     ("ROM", 8, 37, 37, {"animado": 3, "medo": 2, "com_saude": 2, "doente": 1}, "forca_coragem",
-     "Mesmo enfrentando lutas, não somos {derrotados|derrotadas}: pelo amor de Cristo, {o_a} {nome} é {sustentado|sustentada} em tudo."),
+     "Mesmo enfrentando lutas, não somos derrotados: pelo amor de Cristo, {o_a} {nome} é {sustentado|sustentada} em tudo."),
     ("ROM", 8, 38, 39, {"magoado": 2, "medo": 3, "triste": 3, "ansioso": 3, "doente": 3, "feliz": 2}, "presenca_cuidado",
      "Uma das maiores declarações de segurança da Bíblia: absolutamente nada pode separar {o_a} {nome} do amor de Deus."),
     ("ROM", 12, 12, 12, {"alegre": 3, "animado": 3, "triste": 2, "preocupado": 2, "doente": 2}, "esperanca_promessa",
@@ -488,7 +497,7 @@ LISTA_OURO = [
     ("2CO", 1, 3, 4, {"magoado": 3, "triste": 3, "doente": 3, "chateado": 3}, "cura_alivio",
      "Este versículo apresenta Deus como Pai de misericórdias e Deus de toda consolação, que acolhe {o_a} {nome} em qualquer tribulação."),
     ("2CO", 4, 8, 9, {"magoado": 2, "triste": 2, "chateado": 2, "animado": 3, "doente": 2, "preocupado": 2}, "forca_coragem",
-     "Mesmo pressionados, não ficamos {esmagados|esmagadas}; mesmo sem saída aparente, Deus nunca abandona {o_a} {nome}."),
+     "Mesmo pressionados, não ficamos esmagados; mesmo sem saída aparente, Deus nunca abandona {o_a} {nome}."),
     ("2CO", 4, 16, 18, {"doente": 3, "triste": 3, "animado": 2, "com_saude": 1}, "esperanca_promessa",
      "Quando o corpo se cansa por fora, Deus renova o interior dia após dia — esperança serena para {o_a} {nome}."),
     ("2CO", 5, 7, 7, {"preocupado": 3, "ansioso": 2, "medo": 2}, "confianca_provisao",
@@ -538,7 +547,7 @@ LISTA_OURO = [
     ("1TH", 5, 16, 18, {"alegre": 3, "feliz": 3, "com_saude": 3, "ansioso": 2}, "alegria_gratidao",
      "Três pilares diários simples: cultivar a alegria, manter a oração viva e agradecer a Deus em toda circunstância."),
     ("2TH", 2, 16, 17, {"magoado": 2, "triste": 3, "chateado": 2, "animado": 3, "doente": 2}, "cura_alivio",
-     "Uma oração para que Cristo e o Pai consolem o coração {do_da} {nome} e firmem {ele_ela} em todo bem."),
+     "Uma oração para que Cristo e o Pai consolem o coração {do_da} {nome} e {o_a} firmem em todo bem."),
     ("2TH", 3, 3, 3, {"medo": 3, "preocupado": 2, "ansioso": 2}, "refugio_protecao",
      "Deus é fiel: Ele fortalece e guarda {o_a} {nome} do mal."),
     ("2TH", 3, 16, 16, {"ansioso": 3, "preocupado": 3, "com_raiva": 2, "doente": 2}, "paz_descanso",
@@ -604,7 +613,7 @@ LISTA_OURO = [
 
     # ==================== MAGOADO / COM RAIVA (02/12/2026) ====================
     ("PSA", 27, 10, 10, {"magoado": 3, "triste": 3, "chateado": 2, "medo": 2}, "presenca_cuidado",
-     "Mesmo quando as pessoas mais próximas falham, Deus não solta {o_a} {nome}: Ele acolhe {ele_ela} de braços abertos."),
+     "Mesmo quando as pessoas mais próximas falham, Deus não solta {o_a} {nome}: Ele {o_a} acolhe de braços abertos."),
     ("PSA", 56, 8, 8, {"magoado": 3, "triste": 3, "chateado": 2, "ansioso": 1}, "presenca_cuidado",
      "Nenhuma lágrima {do_da} {nome} passa despercebida: Deus guarda cada uma delas e conhece toda a dor que {ele_ela} carrega."),
     ("GEN", 50, 20, 20, {"magoado": 3, "com_raiva": 2, "chateado": 2, "preocupado": 1}, "confianca_provisao",
@@ -639,6 +648,54 @@ LISTA_OURO = [
      "Paciência e mansidão com todos: um jeito de viver que protege o coração {do_da} {nome} de brigas desnecessárias."),
     ("PSA", 131, 2, 2, {"com_raiva": 2, "ansioso": 3, "preocupado": 2}, "paz_descanso",
      "Como uma criança tranquila no colo da mãe, {o_a} {nome} pode sossegar a alma e deixar a agitação de lado."),
+
+    # ==================== INCLUIDOS COM OS 8 SENTIMENTOS NOVOS (06/12/2026) ====================
+    ("1JN", 5, 4, 4, {"vitorioso": 3, "confiante": 2, "animado": 2}, "forca_coragem",
+     "Este versículo lembra {ao_a} {nome} que a fé é a vitória que vence o mundo: com Deus, cada passo de confiança já é uma conquista."),
+    ("2CO", 2, 14, 14, {"vitorioso": 3, "grato": 3, "alegre": 2, "feliz": 2}, "alegria_gratidao",
+     "Paulo agradece a Deus porque é Ele quem conduz os Seus ao triunfo: um convite para {o_a} {nome} celebrar cada vitória com gratidão."),
+    ("PHP", 3, 13, 14, {"vitorioso": 3, "animado": 3, "esperancoso": 2, "chateado": 1}, "forca_coragem",
+     "Esta passagem convida {o_a} {nome} a deixar para trás o que já passou e seguir em frente, de olhos no alvo que Deus colocou diante {dele_dela}."),
+    ("2TI", 4, 7, 8, {"vitorioso": 3, "esperancoso": 1, "cansado": 1}, "forca_coragem",
+     "Paulo olha para trás e vê uma caminhada fiel até o fim: esse trecho lembra {ao_a} {nome} que perseverar também é vencer."),
+    ("PSA", 20, 4, 5, {"vitorioso": 3, "animado": 3, "feliz": 2, "esperancoso": 2}, "alegria_gratidao",
+     "Uma bênção para quem tem sonhos e planos: o salmo deseja que Deus realize os pedidos {do_da} {nome} e transforme cada conquista em festa."),
+    ("JOS", 1, 9, 9, {"confiante": 3, "medo": 3, "vitorioso": 2, "animado": 2}, "forca_coragem",
+     "Deus pede coragem a Josué e garante a Sua companhia em todo lugar; a mesma promessa vale para {o_a} {nome} hoje."),
+    ("1TH", 4, 13, 14, {"com_saudade": 3, "triste": 2, "esperancoso": 1}, "esperanca_promessa",
+     "Paulo consola quem perdeu alguém querido: a saudade é real, mas a esperança em Jesus lembra {ao_a} {nome} que o amor de Deus vai além da despedida."),
+    ("JHN", 14, 2, 3, {"com_saudade": 3, "esperancoso": 3, "amado": 2, "triste": 2}, "esperanca_promessa",
+     "Jesus fala de um lar preparado e de um reencontro prometido: uma palavra de conforto para o coração {do_da} {nome}, que sente falta de alguém."),
+    ("PHP", 1, 3, 4, {"com_saudade": 3, "grato": 2, "amado": 1}, "alegria_gratidao",
+     "Paulo agradece a Deus sempre que se lembra dos amigos distantes: a saudade {do_da} {nome} também pode virar oração e gratidão."),
+    ("JHN", 11, 25, 26, {"com_saudade": 3, "esperancoso": 2, "triste": 2}, "esperanca_promessa",
+     "Diante da dor de uma perda, Jesus se apresenta como a ressurreição e a vida: nEle, a saudade {do_da} {nome} encontra esperança."),
+    ("REV", 21, 3, 3, {"com_saudade": 2, "amado": 2, "em_paz": 1}, "presenca_cuidado",
+     "Esta passagem mostra o desejo de Deus de morar perto do Seu povo: {o_a} {nome} nunca está longe do cuidado dEle."),
+    ("PSA", 73, 23, 24, {"com_saudade": 2, "confiante": 2, "amado": 2, "medo": 1}, "presenca_cuidado",
+     "O salmista descobre que Deus segura a sua mão o tempo todo; {o_a} {nome} também é {guiado|guiada} por essa mão em cada passo."),
+    ("PSA", 136, 1, 1, {"grato": 3, "alegre": 2, "feliz": 2, "amado": 2}, "alegria_gratidao",
+     "Este salmo repete um motivo simples e eterno para agradecer: Deus é bom, e o amor dEle pela vida {do_da} {nome} não tem fim."),
+    ("COL", 2, 6, 7, {"grato": 3, "confiante": 2, "em_paz": 1}, "alegria_gratidao",
+     "Paulo compara a fé a uma árvore de raízes firmes que transborda gratidão; assim pode ser o dia {do_da} {nome}."),
+    ("2CO", 9, 15, 15, {"grato": 3, "feliz": 2, "alegre": 2}, "alegria_gratidao",
+     "Um versículo curto e cheio de gratidão: lembra {ao_a} {nome} que o maior presente veio de Deus."),
+    ("EPH", 3, 18, 19, {"amado": 3, "em_paz": 1, "grato": 1}, "presenca_cuidado",
+     "Esta passagem convida {o_a} {nome} a perceber o tamanho do amor de Cristo, maior do que qualquer medida e capaz de encher o coração."),
+    ("EXO", 33, 14, 14, {"cansado": 3, "em_paz": 3, "ansioso": 2, "confiante": 2}, "paz_descanso",
+     "Deus promete ir junto e dar descanso: uma palavra para {o_a} {nome}, que precisa de pausa e de companhia no caminho."),
+    ("NUM", 6, 24, 26, {"em_paz": 3, "amado": 2, "grato": 2, "feliz": 2}, "paz_descanso",
+     "Esta é a bênção que Deus mandou pronunciar sobre o Seu povo: que Ele guarde {o_a} {nome}, olhe para {ele_ela} com bondade e lhe dê paz."),
+    ("ISA", 32, 17, 18, {"em_paz": 3, "cansado": 2, "confiante": 1}, "paz_descanso",
+     "O profeta descreve uma casa de paz e lugares tranquilos de descanso: um retrato do sossego que Deus deseja para {o_a} {nome}."),
+    ("PRO", 23, 18, 18, {"esperancoso": 3, "animado": 2, "preocupado": 2}, "esperanca_promessa",
+     "Este provérbio garante {ao_a} {nome} que existe um bom futuro e que a esperança {dele_dela} não será frustrada."),
+    ("HEB", 11, 1, 1, {"esperancoso": 3, "confiante": 3}, "esperanca_promessa",
+     "Este versículo explica que a fé é a certeza do que se espera: {o_a} {nome} pode confiar até no que ainda não vê."),
+    ("PSA", 125, 1, 1, {"confiante": 3, "medo": 2, "em_paz": 2}, "refugio_protecao",
+     "O salmo compara quem confia em Deus a um monte que não se abala; assim fica firme o coração {do_da} {nome}."),
+    ("PSA", 37, 3, 3, {"confiante": 2, "preocupado": 2, "grato": 1}, "confianca_provisao",
+     "Este versículo aconselha {o_a} {nome} a confiar em Deus e a seguir fazendo o bem, alimentando-se da fidelidade dEle."),
 ]
 
 # Recortes: quando so parte do versiculo funciona sozinha (comeca no meio da frase ou mistura
@@ -646,6 +703,7 @@ LISTA_OURO = [
 # copia literal do versiculo (so a primeira letra pode virar maiuscula e a pontuacao final pode
 # virar ponto); gerar_pontuacao.py confere.
 RECORTES = {
+    ("PHP", 1, 3): "Agradeço ao meu Deus todas as vezes que me lembro de vós, sempre em todas as minhas orações, com alegria.",
     ("MAT", 28, 20): "E eis que eu estou convosco todos os dias, até o fim dos tempos.",
     ("ACT", 17, 25): "Ele é que dá a todos vida, respiração, e todas as coisas.",
     ("JAS", 4, 8): "Aproximai-vos de Deus, e ele se aproximará de vós.",

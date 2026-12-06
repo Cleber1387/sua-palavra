@@ -64,7 +64,7 @@ ABERTURAS = {
 LEITURA = {
     "positivo": [
         "Hoje você está {sentimentos}. Que bom! Momentos assim lembram o quanto Deus é bom.",
-        "Estar {sent1} é um presente; e ainda {sent2} e {sent3}, então, é motivo de festa.",
+        "Estar {sent1} já é um presente; estar também {sent2} e {sent3} é motivo de festa.",
         "Hoje você está {sentimentos}. Que essa leveza acompanhe o seu coração por muito tempo.",
         "Quando a gente está {sentimentos}, fica mais fácil enxergar as bênçãos do dia.",
         "Você está {sentimentos}. Aproveite para agradecer e para espalhar esse bem por aí.",
@@ -73,7 +73,7 @@ LEITURA = {
     ],
     "pesado": [
         "Hoje você está {sentimentos}. Tudo bem não estar bem; Deus caminha com você mesmo assim.",
-        "Estar {sent1} já seria bastante; com tudo o mais que você sente, é natural cansar.",
+        "Estar {sent1} já seria bastante; com tudo o mais que você sente, é natural que o dia pareça mais pesado.",
         "Você contou que está {sentimentos}. Que bom que você não guardou isso só para si.",
         "Quando estamos {sentimentos}, cada pequeno passo conta. Hoje, o passo foi chegar até aqui.",
         "Sentir-se {sentimentos} não diminui o seu valor nem o amor de Deus por você.",
@@ -101,7 +101,7 @@ FECHAMENTOS = {
         "Um abraço, {nome}. Que dias assim se repitam muitas vezes.",
         "Que a paz de Deus faça morada no seu coração, {nome}.",
         "Volte sempre que quiser, {nome}. Haverá sempre uma palavra esperando por você.",
-        "Que o Senhor guarde a sua alegria, {nome}.",
+        "Que o Senhor abençoe a sua casa e a sua alegria, {nome}.",
     ],
     "pesado": [
         "Você não está {sozinho|sozinha}, {nome}. Deus está bem perto.",
@@ -144,7 +144,7 @@ EXPLICACOES_TEMA = {
         "Esta passagem encoraja {o_a} {nome} a seguir, mesmo sem enxergar todo o caminho.",
         "Deus não pede que {o_a} {nome} seja {forte|forte} {sozinho|sozinha}: Ele mesmo é a força {dele_dela}.",
         "A palavra de hoje convida {o_a} {nome} a levantar a cabeça e continuar, porque Deus sustenta.",
-        "Aqui, a força vem de dentro e do alto: um ânimo novo para o dia {do_da} {nome}.",
+        "Aqui, a força vem do alto: um ânimo novo para o dia {do_da} {nome}.",
     ],
     "refugio_protecao": [
         "Esta palavra apresenta Deus como um lugar seguro onde {o_a} {nome} pode se esconder quando tudo assusta.",
@@ -174,7 +174,7 @@ EXPLICACOES_TEMA = {
         "Esta palavra lembra {ao_a} {nome} que Deus cumpre o que promete, mesmo quando demora.",
         "O texto aponta para um futuro bom preparado por Deus para {o_a} {nome}.",
         "Aqui, a esperança é como uma luz acesa no fim do túnel: {o_a} {nome} pode caminhar em direção a ela.",
-        "A passagem encoraja {o_a} {nome} a não desistir, porque a história ainda não terminou.",
+        "A passagem encoraja {o_a} {nome} a não desistir, porque Deus continua agindo.",
         "Esta palavra renova a esperança: o que Deus começou na vida {do_da} {nome}, Ele vai completar.",
         "Deus é fiel ontem, hoje e sempre, e esta promessa vale também para {o_a} {nome}.",
     ],
@@ -208,7 +208,7 @@ EXPLICACOES_TEMA = {
         "Aqui, Deus aparece como um guia paciente que mostra o caminho passo a passo.",
         "A passagem convida {o_a} {nome} a ouvir a voz de Deus antes de decidir.",
         "Esta palavra encoraja {o_a} {nome} a buscar conselho e a confiar na direção do alto.",
-        "Deus conhece o caminho inteiro, e esta palavra garante que Ele vai orientar {o_a} {nome}.",
+        "Mesmo sem enxergar tudo, {o_a} {nome} pode confiar: Deus orienta cada passo.",
     ],
 }
 

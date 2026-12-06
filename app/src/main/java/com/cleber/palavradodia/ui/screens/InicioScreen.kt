@@ -59,7 +59,7 @@ import com.cleber.palavradodia.ui.theme.PalavraDoDiaTheme
 import java.time.LocalTime
 
 /**
- * Tela Inicial: saudacao por horario, alternador de tema, as 12 opcoes de sentimentos
+ * Tela Inicial: saudacao por horario, alternador de tema, as 20 opcoes de sentimentos
  * (exatamente 3, na ordem de escolha) e o botao para receber a palavra.
  */
 @OptIn(ExperimentalLayoutApi::class)
@@ -165,7 +165,7 @@ fun InicioScreen(
                             onClick = {
                                 selecionadosRaw = Sentimento.serializar(Sentimento.alternarSelecao(selecionados, sentimento))
                             },
-                            modifier = Modifier.entrada(3 + indice / 2)
+                            modifier = Modifier.entrada(3 + indice / 3) // 20 opcoes: entram de 3 em 3
                         )
                     }
                 }
@@ -180,7 +180,7 @@ fun InicioScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 8.dp)
-                    .entrada(9)
+                    .entrada(10)
             )
         }
     }

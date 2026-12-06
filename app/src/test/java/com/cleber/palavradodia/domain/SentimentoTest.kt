@@ -7,12 +7,29 @@ import org.junit.Test
 class SentimentoTest {
 
     @Test
-    fun `existem exatamente 12 sentimentos incluindo doente, com saude e magoado`() {
-        assertEquals(12, Sentimento.entries.size)
+    fun `existem 20 sentimentos, metade bons e metade que pesam`() {
+        assertEquals(20, Sentimento.entries.size)
+        assertEquals(10, Sentimento.entries.count { it.ehPositivo })
         assertEquals(Sentimento.MAGOADO, Sentimento.porId("magoado"))
         assertEquals(Sentimento.DOENTE, Sentimento.porId("doente"))
         assertEquals(Sentimento.COM_SAUDE, Sentimento.porId("com_saude"))
+        assertEquals(Sentimento.COM_SAUDADE, Sentimento.porId("com_saudade"))
+        assertEquals(Sentimento.EM_PAZ, Sentimento.porId("em_paz"))
         assertNull(Sentimento.porId("inexistente"))
+        // na grade, os bons vem primeiro
+        assertEquals(List(10) { true } + List(10) { false }, Sentimento.entries.map { it.ehPositivo })
+    }
+
+    @Test
+    fun `sentimentos novos flexionam no feminino`() {
+        assertEquals("Grata", Sentimento.GRATO.rotulo(Genero.FEMININO))
+        assertEquals("esperançosa", Sentimento.ESPERANCOSO.emFrase(Genero.FEMININO))
+        assertEquals("Amada", Sentimento.AMADO.rotulo(Genero.FEMININO))
+        assertEquals("vitoriosa", Sentimento.VITORIOSO.emFrase(Genero.FEMININO))
+        assertEquals("Cansada", Sentimento.CANSADO.rotulo(Genero.FEMININO))
+        assertEquals("em paz", Sentimento.EM_PAZ.emFrase(Genero.FEMININO))
+        assertEquals("com saudade", Sentimento.COM_SAUDADE.emFrase(Genero.MASCULINO))
+        assertEquals("Confiante", Sentimento.CONFIANTE.rotulo(Genero.FEMININO))
     }
 
     @Test

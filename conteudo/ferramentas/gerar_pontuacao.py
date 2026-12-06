@@ -81,6 +81,10 @@ spec.loader.exec_module(lista_ouro)
 SENTIMENTOS = list(lista_ouro.SENTIMENTOS)
 TEMAS = list(lista_ouro.TEMAS)
 
+spec = importlib.util.spec_from_file_location("notas_novos", os.path.join(AQUI, "notas_novos_sentimentos.py"))
+notas_novos = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(notas_novos)
+
 # Quantos trechos novos (fora da lista ouro) cada sentimento recebe, e a divisao das notas.
 POR_SENTIMENTO = 150
 FATIA_NOTA3, FATIA_NOTA2 = 0.15, 0.40  # 15% nota 3, 40% nota 2, resto nota 1
@@ -128,6 +132,14 @@ VOCAB = {
     "medo": "temas refugio escudo rocha fortaleza proteger guardar livrar socorro salvar coragem esconderijo abrigo contigo",
     "preocupado": "cuidado prover suprir confiar entregar sustentar caminho dirigir guiar sabedoria necessidade",
     "doente": "curar sarar saude forca restaurar vida renovar sustentar levantar socorro fortalecer",
+    "grato": "gracas agradecer gratidao louvor louvai bendizei bendito bondade beneficio dadiva bom cantai maravilhas",
+    "em_paz": "paz descanso descansar repouso sossego tranquilo aquietar deitar dormir seguro quietude",
+    "esperancoso": "esperanca esperar promessa futuro renovar novo manha aguardar fiel cumprir",
+    "confiante": "confiar confianca firme seguro rocha fortaleza escudo abalado temerei sustentar fiel",
+    "amado": "amor amou amado amada misericordia compaixao bondade filhos pai cuidado precioso",
+    "vitorioso": "vitoria vencer vencedores triunfar alvo premio coroa forca coragem esforcai levantar",
+    "cansado": "cansado descanso descansar alivio fardo carga jugo forca renovar sustentar repouso",
+    "com_saudade": "consolar consolo lembrar lagrimas esperanca perto contigo comigo morada vida eterna",
 }
 VOCAB = {s: {raiz(sem_acento(w)) for w in ws.split()} for s, ws in VOCAB.items()}
 
@@ -194,7 +206,8 @@ PESADO = LAMENTO | {raiz(sem_acento(w)) for w in (
     "testemunho endureceu cegou soberba soberbos arrogante orgulho verme ferrugem violentos malfeitores maldade "
     "transgredimos rebeldes ameaca terror tremor espanto trevas pecados vaidade engano mentira falsidade "
     "provocar invejas maliciosa insensato castiga punir pune").split()}
-POSITIVOS = {"alegre", "feliz", "animado", "com_saude"}
+POSITIVOS = {"alegre", "feliz", "animado", "com_saude", "grato", "em_paz", "esperancoso", "confiante",
+             "amado", "vitorioso"}
 MAX_POR_CAPITULO = 3     # por sentimento, para dar variedade
 NOTA_MINIMA = 0.5       # fracao da media dos 20 melhores; abaixo disso o trecho e ruido
 
@@ -337,6 +350,14 @@ def main():
             if miolo not in texto and recorte[1:].rstrip(".;:,") not in texto:
                 raise SystemExit(f"ERRO: recorte de {lv} {c}:{a} nao e copia literal do versiculo")
             texto = recorte
+        extras = notas_novos.NOTAS_NOVAS.get((lv, c, a), {})
+        repetidas = set(extras) & set(notas)
+        if repetidas:
+            raise SystemExit(f"ERRO: {lv} {c}:{a} tem nota repetida para {repetidas}")
+        notas = {**notas, **extras}
+        invalidas = set(notas) - set(SENTIMENTOS)
+        if invalidas:
+            raise SystemExit(f"ERRO: {lv} {c}:{a} tem sentimento desconhecido {invalidas}")
         ouro[(lv, c, a, b)] = {"notas": notas, "tema": tema, "exp": exp, "texto": texto, "recorte": recorte}
 
     docs = {k: tokens(t) for k, t in candidatos.items()}
@@ -404,9 +425,22 @@ def main():
     aprovados = ler_aprovados()
     if aprovados is not None:
         nao_achados = aprovados - set(escolhidos)
+        resgatados = {}
         for k in sorted(nao_achados):
-            print("AVISO: aprovado mas nao sugerido pelo algoritmo (ficou de fora):", k)
+            if k in ouro or any((k[0], k[1], v) in cobertos for v in range(k[2], k[3] + 1)):
+                continue  # virou (ou foi absorvido por) trecho da lista ouro
+            # so os 12 sentimentos originais: os novos vem de notas_novos_sentimentos.py
+            notas_k = {s: brutos[s][k] for s in SENTIMENTOS[:SENTIMENTOS.index("grato")] if k in brutos[s]}
+            if not notas_k:
+                print("AVISO: aprovado mas sem pontuacao em nenhum sentimento (ficou de fora):", k)
+                continue
+            # trecho ja revisado e aprovado nao some do app por pequenas mudancas na pontuacao
+            melhores = sorted(notas_k, key=notas_k.get, reverse=True)[:2]
+            resgatados[k] = {s: 1 for s in melhores}
+        if resgatados:
+            print("Aprovados fora do topo, mantidos com nota 1:", sorted(resgatados))
         escolhidos = {k: v for k, v in escolhidos.items() if k in aprovados}
+        escolhidos.update(resgatados)
         print(f"Revisao manual: {len(escolhidos)} de {len(revisados)} trechos sugeridos foram aprovados")
 
     def tema_de(k, toks):
@@ -423,7 +457,14 @@ def main():
         if o["recorte"]:
             e["r"] = o["recorte"]
         saida.append(e)
+    novos = set(SENTIMENTOS[SENTIMENTOS.index("grato"):])
     for k, notas in escolhidos.items():
+        # sentimentos novos na expansao: so a revisao manual decide (o algoritmo errava muito)
+        notas = {s: n for s, n in notas.items() if s not in novos}
+        notas.update(notas_novos.NOTAS_NOVAS_EXPANSAO.get(k, {}))
+        if not notas:
+            print("AVISO: trecho aprovado ficou sem nenhuma nota:", k)
+            continue
         saida.append({"l": k[0], "c": k[1], "i": k[2], "f": k[3],
                       "n": [notas.get(s, 0) for s in SENTIMENTOS],
                       "t": TEMAS.index(tema_de(k, docs[k]))})

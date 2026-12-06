@@ -1,6 +1,6 @@
 # Sua Palavra
 
-App Android que recebe você pelo nome, pergunta como você está se sentindo (3 de 12 sentimentos) e entrega
+App Android que recebe você pelo nome, pergunta como você está se sentindo (3 de 20 sentimentos) e entrega
 um trecho da Bíblia escolhido para esse momento, com uma mensagem de paz personalizada e narração por voz.
 Tudo funciona **no próprio aparelho**: sem internet, sem conta, sem anúncios e sem coleta de dados.
 
